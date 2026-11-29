@@ -1,8 +1,10 @@
-# Source ledger — Sunday 29 November 2026
+# Source ledger — The Meridian v2 — Sunday 29 November 2026
 
 **Editorial cutoff:** `2026-11-29T13:15:00Z`. This edition uses UTC as the date boundary. A row qualifies only when the event occurred on Nov. 29 UTC or when the row explicitly identifies a first report, first confirmation, or same-day live update published on Nov. 29 UTC. Claims by governments or armed groups remain attributed.
 
 The visual is fully offline and embeds no remote images. Every number below corresponds to the same number on `frontpage.svg` and its map pin.
+
+Version 2 retains 38 reports and the `13:15Z` cutoff. This revision substitutes reports 07, 22 and 33 with verified 29 November coverage while preserving the improved editorial hierarchy and original vector composition.
 
 ## Europe and Ukraine
 
@@ -12,7 +14,7 @@ The visual is fully offline and embeds no remote images. Every number below corr
 4. **Girl pulled alive from Zaporizhzhia rubble; her mother killed** — Event: **2026-11-29**; AP report published `09:05Z`. [Associated Press direct report](https://apnews.com/article/7402f1781700ef73454a2042c18c89ea)
 5. **US post-Thanksgiving storms threaten Sunday return travel** — Forecast published `10:46Z` on **2026-11-29**, covering snow, wind and rain risks for holiday travellers. [The Weather Channel direct forecast](https://weather.com/2026/11/29/holiday/thanksgiving/holiday-thanksgiving-travel-weather-forecast-us-storms)
 6. **Ukraine says 101 of 140 overnight drones were stopped** — Preliminary figures released **2026-11-29**; AP report published `09:05Z`. [Associated Press direct report](https://apnews.com/article/7402f1781700ef73454a2042c18c89ea)
-7. **Russia claims 1,017 Ukrainian drones intercepted** — Russian Defence Ministry claim made **2026-11-29**; AP report published `09:05Z`. [Associated Press direct report](https://apnews.com/article/7402f1781700ef73454a2042c18c89ea)
+7. **IEA warns of a winter energy squeeze** — IEA chief Fatih Birol warned that a harsh European winter could push energy prices higher in a Sunday BBC interview, reported by Alliance News at `10:44Z` (`21:44 AEDT`) on **2026-11-29**. [Alliance News direct report](https://au.marketscreener.com/news/fears-energy-prices-could-climb-higher-if-europe-sees-harsh-winter-ce7851ded88af627)
 8. **Belgorod attack kills one and wounds six** — Event and local-official statement: **2026-11-29**; AP report published `09:05Z`. [Associated Press direct report](https://apnews.com/article/7402f1781700ef73454a2042c18c89ea)
 9. **Zelenskyy backs a pause along the line of contact** — Interview broadcast and reported on **2026-11-29**; he did not offer legal recognition of Russian annexations. [Al Jazeera direct interview report](https://www.aljazeera.com/news/2026/11/29/zelenskyy-says-ukraine-respects-libyas-sovereignty-after-russian-ships-hit)
 10. **Zelenskyy says Ukraine respects Libya's sovereignty** — Statement broadcast and reported on **2026-11-29**; it referred to earlier Ukrainian attacks on Russian vessels. [Al Jazeera direct interview report](https://www.aljazeera.com/news/2026/11/29/zelenskyy-says-ukraine-respects-libyas-sovereignty-after-russian-ships-hit)
@@ -33,7 +35,7 @@ The visual is fully offline and embeds no remote images. Every number below corr
 ## Asia and technology
 
 21. **Bangladesh political clashes kill two and hurt scores** — Event: **2026-11-29**; AP report published `11:55Z`. [Associated Press direct report](https://apnews.com/article/b41f6a307f402252416c56e6bdc902b5)
-22. **Thousands rally and block a highway in Gopalganj** — Event: **2026-11-29**; AP report published `11:55Z`. [Associated Press direct report](https://apnews.com/article/b41f6a307f402252416c56e6bdc902b5)
+22. **Ombudsman wins the Japan Cup in Tokyo** — Result dated **2026-11-29** at Tokyo Racecourse; race start `15:40 JST` = `06:40Z`. [Japan Racing Association official result](https://japanracing.jp/en/japancup/news_results/news2026/pdf/261129.pdf)
 23. **Karachi building-collapse toll rises to 16** — Eight more bodies were recovered and the toll update was announced on **2026-11-29**; AP report published `10:48Z`. [Associated Press direct report](https://apnews.com/article/0b6870d2da0b352655c3703afee02aab)
 24. **Sunday report puts the toll from Myanmar airstrikes above 70** — AP's first direct report and Sunday confirmations were published `06:31Z` on **2026-11-29**; the underlying strikes occurred on Nov. 26 and Nov. 28. [Associated Press direct report](https://apnews.com/article/e4d4d09af55efd4dda796f193ec01cea)
 25. **Taiwan asks Beijing to respect its democracy and voters' choices** — Government statement and Reuters dispatch: **2026-11-29**, published `02:02Z`. [Reuters syndication at Devdiscourse](https://www.devdiscourse.com/article/international/4013545-taiwan-calls-on-china-to-respect-its-democratic-system)
@@ -47,7 +49,7 @@ The visual is fully offline and embeds no remote images. Every number below corr
 
 31. **Four teenagers die in Queensland crash** — Crash: `04:00 AEST` on Nov. 29, which is `18:00Z` on Nov. 28; it qualifies on a first-report basis because ABC's direct report was posted `12:28 AEST` = `02:28Z` on **2026-11-29**. [ABC News direct report](https://www.abc.net.au/news/2026-11-29/teenagers-die-in-lockyer-valley-qld-crash/107439554)
 32. **Western Australia will convert a quarantine facility into a prison** — Government plan directly reported `14:21 AWST` = `06:21Z` on **2026-11-29**. [ABC News direct report](https://www.abc.net.au/news/2026-11-29/wa-bullsbrook-quarantine-facility-prison/107439780)
-33. **Gold Coast police charge a 13th person over alleged group assault** — New charge directly reported `13:18 AEST` = `03:18Z` on **2026-11-29**. [ABC News direct report](https://www.abc.net.au/news/2026-11-29/thirteenth-person-charged-gold-coast-schoolies-alleged-bashing/107439826)
+33. **England clinch the T20 series in Sydney** — England beat Australia by seven runs at the SCG on **2026-11-29**, scoring `181/7` to Australia's `174/7`. [Cricket Australia direct match report](https://www.cricket.com.au/news/4616082/match-report-australia-england-fourth-t20-international-scg-mitch-marsh-century-curran-crocombe)
 34. **Two boats carrying more than 131 migrants rescued near El Hierro** — Rescue and direct report: **2026-11-29**, published `09:36Z`. [Cadena SER direct report](https://cadenaser.com/canarias/2026/11/29/rescatados-dos-cayucos-con-mas-de-131-personas-migrantes-a-bordo-en-aguas-proximas-a-el-hierro-ser-las-palmas/)
 35. **Greek authorities rescue 190 people from three boats off Crete** — Sunday rescue and Reuters dispatch: **2026-11-29**, published `11:55Z`. [Reuters syndication at Devdiscourse](https://www.devdiscourse.com/article/international/4013593-greece-faces-most-difficult-migrant-influx-as-1700-rescued-or-arrive-near-crete)
 36. **New Zealand lead India by 243 runs at Sunday stumps** — Day-three result and Reuters dispatch: **2026-11-29**, published `06:06Z`. [Reuters syndication at Devdiscourse](https://www.devdiscourse.com/article/international/4013566-cricket-new-zealand-build-strong-lead-in-second-test-after-jurels-defiant-half-century-for-india)
@@ -64,6 +66,6 @@ The visual is fully offline and embeds no remote images. Every number below corr
 
 ## Production notes
 
-- AP, Al Jazeera, ABC News, Cadena SER, The Weather Channel, El Universo and UNB links point to direct articles or dated live briefings. Reuters items link to individual attributed syndications, not section pages.
+- AP, Al Jazeera, ABC News, Cadena SER, The Weather Channel, El Universo, UNB and Cricket Australia links point to direct articles or dated live briefings. The Japan Racing Association link is an official result PDF. Reuters and Alliance News items link to individual attributed syndications, not section pages.
 - The two aggregation sites named in the task were not used as evidence.
 - `frontpage.svg` contains original vector artwork only; no source photographs, logos or remote assets are embedded.
