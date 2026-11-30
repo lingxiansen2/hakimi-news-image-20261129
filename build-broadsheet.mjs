@@ -101,7 +101,7 @@ function buildHemicycleSvg() {
       <text x="142" y="44" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#5A554C">50</text>
 
       <line x1="0" y1="48.5" x2="142" y2="48.5" stroke="#D5CCB9" stroke-width="0.9"/>
-      <text x="0" y="57.5" font-family="Segoe UI, Arial, sans-serif" font-size="6.7" font-weight="700" fill="#162A3E">350 SEATS · ~73–79% TURNOUT</text>
+      <text x="0" y="57.5" font-family="Segoe UI, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#162A3E">350 SEATS · 176 FOR MAJORITY</text>
     </g>
   </svg>`;
 }
@@ -117,7 +117,6 @@ function buildHormuzHeroSvg() {
   }).join(' ') + ' Z';
   const [kx, ky] = p(56.25, 26.2);
   const [ux, uy] = p(56.45, 26.38);
-  const [sx, sy] = p(57.08, 26.52);
 
   return `<svg viewBox="0 0 306 78" width="100%" height="66" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <rect x="0" y="0" width="306" height="78" fill="#1D3248" rx="2.5"/>
@@ -127,26 +126,23 @@ function buildHormuzHeroSvg() {
     <path d="M22,50 Q165,26 272,58" fill="none" stroke="#E6B85C" stroke-width="1.2" stroke-dasharray="3,2"/>
     <polygon points="${kx},${ky-5} ${kx+4.5},${ky+3.5} ${kx-4.5},${ky+3.5}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.8"/>
     <polygon points="${ux},${uy-5} ${ux+4.5},${uy+3.5} ${ux-4.5},${uy+3.5}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.8"/>
-    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.6" fill="#E6B85C" stroke="#111318" stroke-width="0.8"/>
     <text x="14" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#4A453D" letter-spacing="1">IRAN</text>
     <text x="132" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="800" fill="#4A453D">OMAN</text>
-    <rect x="48" y="29" width="98" height="11" rx="1.5" fill="#FAF6EE" fill-opacity="0.95" stroke="#B81D24" stroke-width="0.7"/>
+    <rect x="46" y="29" width="102" height="11" rx="1.5" fill="#FAF6EE" fill-opacity="0.95" stroke="#B81D24" stroke-width="0.7"/>
     <text x="97" y="37" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" font-weight="800" fill="#B81D24">3 TANKER MINE CLAIMS</text>
-    <rect x="208" y="10" width="88" height="11" rx="1.5" fill="#FAF6EE" fill-opacity="0.95" stroke="#162A3E" stroke-width="0.7"/>
-    <text x="252" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" font-weight="800" fill="#162A3E">SIRIK BOAT CLAIM</text>
-    <rect x="6" y="54" width="102" height="19" rx="2" fill="#111318" fill-opacity="0.9"/>
-    <text x="11" y="62.5" font-family="Segoe UI, Arial, sans-serif" font-size="6" font-weight="700" fill="#E6B85C">BRENT CRUDE</text>
-    <text x="11" y="70.5" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#FAF6EE">$95.44 (-20% NOV)</text>
+    <rect x="196" y="32" width="96" height="11" rx="1.5" fill="#111318" fill-opacity="0.85"/>
+    <text x="244" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.3" font-weight="700" fill="#E6B85C">SHIPPING LANE</text>
+    <rect x="6" y="54" width="104" height="19" rx="2" fill="#111318" fill-opacity="0.9"/>
+    <text x="11" y="62.5" font-family="Segoe UI, Arial, sans-serif" font-size="6" font-weight="700" fill="#E6B85C">STRAIT CHOKEPOINT</text>
+    <text x="11" y="70.5" font-family="Consolas, monospace" font-size="7.2" font-weight="700" fill="#FAF6EE">UNVERIFIED BY JMIC</text>
   </svg>`;
 }
 
 function buildSwissHeroSvg() {
-  // Real Swiss Federal Palace (Bundeshaus) dome + ballot box with checkmark + Yes/No bar
+  // Pure Swiss Federal Palace (Bundeshaus) dome + ballot box with checkmark + Yes/No bar
   return `<svg viewBox="0 0 306 78" width="100%" height="66" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <rect x="0" y="0" width="306" height="78" fill="#DCE6EE" rx="2.5"/>
-    <!-- Sky horizon + Alpine ridge -->
     <polygon points="0,53 38,38 72,48 112,35 154,49 198,37 248,47 306,36 306,56 0,56" fill="#B8C8D6"/>
-    <!-- Bundeshaus (Bern) facade & copper dome -->
     <rect x="20" y="35" width="96" height="20" fill="#E8DFCE" stroke="#5A554C" stroke-width="0.7"/>
     <path d="M52,35 Q68,12 84,35 Z" fill="#3C7D6B" stroke="#1D4A3F" stroke-width="0.8"/>
     <rect x="66.5" y="13" width="3" height="6" fill="#D4AF37"/>
@@ -155,21 +151,16 @@ function buildSwissHeroSvg() {
     <rect x="86" y="39" width="8" height="11" fill="#4A5568"/>
     <rect x="100" y="39" width="8" height="11" fill="#4A5568"/>
     <rect x="62" y="38" width="12" height="17" fill="#3B3832"/>
-    <!-- Swiss flag badge -->
     <rect x="128" y="13" width="22" height="22" rx="2" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.8"/>
     <rect x="136.5" y="17" width="5" height="14" fill="#FAF6EE"/>
     <rect x="132" y="21.5" width="14" height="5" fill="#FAF6EE"/>
-    <!-- Ballot box with crisp ballot paper + checkmark -->
     <rect x="166" y="29" width="44" height="25" rx="1.5" fill="#162A3E" stroke="#FAF6EE" stroke-width="0.8"/>
     <rect x="174" y="33" width="28" height="3" fill="#0B141E"/>
     <polygon points="178,12 200,12 197,34 175,34" fill="#FAF6EE" stroke="#162A3E" stroke-width="0.7"/>
     <polyline points="181,22 185,26 193,17" fill="none" stroke="#1D6B63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Callout text right of scene -->
     <text x="220" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#162A3E">36 PARTNER STATES</text>
-    <text x="220" y="31" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#36322C">48% turnout · Bern</text>
-    <text x="220" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#B81D24">TAIWAN 02:02Z</text>
-    <text x="220" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#36322C">Urges Beijing dialogue</text>
-    <!-- Crisp YES / NO horizontal split bar -->
+    <text x="220" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#36322C">War Materiel Act</text>
+    <text x="220" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#36322C">~48% voter turnout</text>
     <rect x="0" y="56" width="166" height="22" fill="#162A3E"/>
     <rect x="166" y="56" width="140" height="22" fill="#B81D24"/>
     <text x="8" y="70.5" font-family="Consolas, monospace" font-size="9.5" font-weight="800" fill="#FAF6EE">YES 54.3%</text>
@@ -182,7 +173,7 @@ const SCENE_SVGS = {
   // #4 Night city skyline + air-defense radar dome + intercept arcs
   4: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#121E2C" rx="2"/><rect x="12" y="18" width="14" height="18" fill="#2A3E52"/><rect x="29" y="13" width="16" height="23" fill="#334B63"/><rect x="49" y="21" width="14" height="15" fill="#243547"/><rect x="67" y="15" width="18" height="21" fill="#2D4459"/><rect x="18" y="22" width="3" height="3" fill="#E6B85C"/><rect x="35" y="17" width="3" height="3" fill="#E6B85C"/><rect x="73" y="20" width="3" height="3" fill="#E6B85C"/><path d="M120,35 A26,26 0 0,1 172,35" fill="none" stroke="#49B6A8" stroke-width="1" stroke-dasharray="2.5,2"/><path d="M130,35 A16,16 0 0,1 162,35" fill="none" stroke="#49B6A8" stroke-width="1"/><path d="M105,6 Q135,14 152,18" fill="none" stroke="#E04F55" stroke-width="1.3"/><path d="M146,35 L152,18" stroke="#E6B85C" stroke-width="1.2"/><circle cx="152" cy="18" r="3" fill="#E6B85C"/><circle cx="152" cy="18" r="1.4" fill="#B81D24"/><path d="M180,8 Q195,14 205,21" fill="none" stroke="#E04F55" stroke-width="1.2"/><circle cx="205" cy="21" r="2.2" fill="#E6B85C"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">101 / 140 INTERCEPTED · 3,500+ WEEKLY</text></svg>`,
   // #5 Red Sea port crane + coastal defense radar + smoke plume
-  5: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#DCE7EE" rx="2"/><rect x="0" y="27" width="226" height="10" fill="#295270"/><polygon points="0,27 88,27 104,20 0,20" fill="#D4C29E"/><path d="M36,24 L36,6 L62,10" fill="none" stroke="#B81D24" stroke-width="2"/><line x1="56" y1="9" x2="56" y2="20" stroke="#111318" stroke-width="1"/><circle cx="88" cy="16" r="4" fill="#5A554C" opacity="0.75"/><circle cx="95" cy="11" r="5" fill="#4A453D" opacity="0.6"/><path d="M148,31 L168,26 L188,26 L195,31 Z" fill="#162A3E"/><rect x="158" y="21" width="14" height="5" fill="#B81D24"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">RAS ISA WARNING · JABALIYA STRIKE</text></svg>`,
+  5: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#DCE7EE" rx="2"/><rect x="0" y="27" width="226" height="10" fill="#295270"/><polygon points="0,27 88,27 104,20 0,20" fill="#D4C29E"/><path d="M36,24 L36,6 L62,10" fill="none" stroke="#B81D24" stroke-width="2"/><line x1="56" y1="9" x2="56" y2="20" stroke="#111318" stroke-width="1"/><circle cx="88" cy="16" r="4" fill="#5A554C" opacity="0.75"/><circle cx="95" cy="11" r="5" fill="#4A453D" opacity="0.6"/><path d="M148,31 L168,26 L188,26 L195,31 Z" fill="#162A3E"/><rect x="158" y="21" width="14" height="5" fill="#B81D24"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">RAS ISA PORT · COALITION STRIKES</text></svg>`,
   // #6 Tel Aviv / Jerusalem stone arch + negotiation table & two leaders
   6: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#F2E8D5" rx="2"/><rect x="16" y="10" width="54" height="25" fill="#D9CBB2" stroke="#8C7E65" stroke-width="0.7"/><path d="M26,35 L26,21 A10,10 0 0,1 46,21 L46,35 Z" fill="#3B3832"/><path d="M52,35 L52,23 A7,7 0 0,1 66,23 L66,35 Z" fill="#3B3832"/><circle cx="122" cy="14" r="4.5" fill="#162A3E"/><rect x="115" y="19" width="14" height="11" rx="2" fill="#162A3E"/><circle cx="182" cy="14" r="4.5" fill="#1D568C"/><rect x="175" y="19" width="14" height="11" rx="2" fill="#1D568C"/><rect x="112" y="28" width="80" height="7" fill="#7C5836"/><rect x="142" y="25" width="20" height="3" fill="#FAF6EE"/><path d="M138,14 L166,14" stroke="#B81D24" stroke-width="1.2" stroke-dasharray="2,1.5"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">KIRYA HQ · ROTATING-PM UNITY TALKS</text></svg>`,
   // #7 US Highway + storm clouds + wind/rain + jet silhouette
@@ -190,99 +181,99 @@ const SCENE_SVGS = {
   // #8 Falcon 9 launching on exhaust plume toward ISS solar array
   8: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#0E1B2B" rx="2"/><circle cx="24" cy="10" r="1" fill="#FAF6EE"/><circle cx="62" cy="7" r="0.9" fill="#FAF6EE"/><circle cx="110" cy="12" r="1" fill="#FAF6EE"/><rect x="34" y="8" width="5" height="22" fill="#FAF6EE"/><polygon points="34,8 36.5,2 39,8" fill="#B81D24"/><polygon points="32,30 41,30 39,35 34,35" fill="#E6B85C"/><path d="M18,35 L28,15 L32,15 L32,35" fill="none" stroke="#6B7280" stroke-width="1.2"/><g transform="translate(150,14)"><rect x="0" y="5" width="44" height="3" fill="#CBD5E0"/><rect x="4" y="-3" width="8" height="19" fill="#1D568C" stroke="#FAF6EE" stroke-width="0.5"/><rect x="32" y="-3" width="8" height="19" fill="#1D568C" stroke="#FAF6EE" stroke-width="0.5"/><rect x="17" y="2" width="10" height="9" rx="1.5" fill="#E6B85C"/></g><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">15:47Z FALCON 9 · CYGNUS XL TO ISS</text></svg>`,
   // #9 Oil pumpjack silhouette at sunset + trend curve
-  9: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#F5DFC2" rx="2"/><circle cx="48" cy="24" r="13" fill="#E69D45"/><rect x="28" y="25" width="6" height="10" fill="#162A3E"/><line x1="34" y1="35" x2="45" y2="14" stroke="#111318" stroke-width="2"/><line x1="56" y1="35" x2="45" y2="14" stroke="#111318" stroke-width="2"/><line x1="25" y1="12" x2="66" y2="19" stroke="#111318" stroke-width="2.5"/><path d="M66,16 L66,24" stroke="#111318" stroke-width="2"/><rect x="92" y="7" width="124" height="25" rx="2" fill="#FAF6EE" fill-opacity="0.88" stroke="#9B5A12" stroke-width="0.6"/><polyline points="100,14 126,18 152,24 182,22 208,27" fill="none" stroke="#B81D24" stroke-width="1.8"/><text x="102" y="14" font-family="Consolas,monospace" font-size="6.5" font-weight="800" fill="#111318">$118→$95.44 BBL</text><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">OPEC+ DEFER · BRENT $95.44 · BTC ~$60K</text></svg>`,
+  9: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#F5DFC2" rx="2"/><circle cx="48" cy="24" r="13" fill="#E69D45"/><rect x="28" y="25" width="6" height="10" fill="#162A3E"/><line x1="34" y1="35" x2="45" y2="14" stroke="#111318" stroke-width="2"/><line x1="56" y1="35" x2="45" y2="14" stroke="#111318" stroke-width="2"/><line x1="25" y1="12" x2="66" y2="19" stroke="#111318" stroke-width="2.5"/><path d="M66,16 L66,24" stroke="#111318" stroke-width="2"/><rect x="92" y="7" width="124" height="25" rx="2" fill="#FAF6EE" fill-opacity="0.88" stroke="#9B5A12" stroke-width="0.6"/><polyline points="100,14 126,18 152,24 182,22 208,27" fill="none" stroke="#B81D24" stroke-width="1.8"/><text x="102" y="14" font-family="Consolas,monospace" font-size="6.5" font-weight="800" fill="#111318">$118→$95.44 BBL</text><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">OPEC+ DEFER 2027 QUOTAS · $95.44</text></svg>`,
   // #10 Sudan desert relief tents + convoy silhouette
   10: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#F2DEC0" rx="2"/><rect x="0" y="27" width="226" height="9" fill="#D4AC75"/><polygon points="18,32 34,16 50,32" fill="#FAF6EE" stroke="#9B5A12" stroke-width="0.9"/><polygon points="44,32 60,18 76,32" fill="#FAF6EE" stroke="#9B5A12" stroke-width="0.9"/><polygon points="72,32 88,16 104,32" fill="#FAF6EE" stroke="#9B5A12" stroke-width="0.9"/><rect x="134" y="21" width="26" height="9" rx="1" fill="#162A3E"/><rect x="160" y="24" width="9" height="6" fill="#162A3E"/><circle cx="141" cy="31" r="2.5" fill="#111318"/><circle cx="163" cy="31" r="2.5" fill="#111318"/><rect x="142" y="23" width="9" height="3" fill="#B81D24"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">380K+ DISPLACED · 14 KILLED</text></svg>`,
   // #11 Ecuador Andes + rain clouds + ballot box
   11: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#D5E3EE" rx="2"/><polygon points="0,35 35,12 68,28 102,10 138,35" fill="#4B7B5C"/><polygon points="90,35 128,16 164,35" fill="#3A6349"/><path d="M18,12 Q28,3 42,8 Q54,3 62,12 Z" fill="#4A5568"/><line x1="28" y1="14" x2="25" y2="21" stroke="#1D568C" stroke-width="1.1"/><line x1="42" y1="14" x2="39" y2="21" stroke="#1D568C" stroke-width="1.1"/><rect x="168" y="15" width="32" height="19" fill="#FAF6EE" stroke="#162A3E" stroke-width="0.9"/><rect x="168" y="27" width="32" height="3" fill="#E6B85C"/><rect x="168" y="30" width="32" height="2" fill="#1D568C"/><rect x="168" y="32" width="32" height="2" fill="#B81D24"/><rect x="176" y="8" width="16" height="9" fill="#FAF6EE" stroke="#162A3E" stroke-width="0.7"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">13.8M VOTERS · EL NIÑO FLOODS</text></svg>`,
-  // #12 Padma bridge towers + collapsed concrete & crane
-  12: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#EAE0D0" rx="2"/><rect x="0" y="29" width="112" height="7" fill="#38617A"/><line x1="10" y1="24" x2="108" y2="24" stroke="#162A3E" stroke-width="2"/><polygon points="26,24 32,9 38,24" fill="none" stroke="#162A3E" stroke-width="1.5"/><polygon points="74,24 80,9 86,24" fill="none" stroke="#162A3E" stroke-width="1.5"/><rect x="128" y="22" width="28" height="13" fill="#7D756A"/><polygon points="154,35 168,20 182,35" fill="#B81D24"/><line x1="186" y1="35" x2="186" y2="7" stroke="#9B5A12" stroke-width="2"/><line x1="186" y1="7" x2="162" y2="14" stroke="#9B5A12" stroke-width="1.5"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">SHARIATPUR 2 DEAD · KARACHI 16</text></svg>`,
+  // #12 Padma bridge towers & Dhaka highway barricade
+  12: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#EAE0D0" rx="2"/><rect x="0" y="29" width="226" height="7" fill="#38617A"/><line x1="10" y1="24" x2="216" y2="24" stroke="#162A3E" stroke-width="2"/><polygon points="36,24 44,8 52,24" fill="none" stroke="#162A3E" stroke-width="1.6"/><polygon points="104,24 112,8 120,24" fill="none" stroke="#162A3E" stroke-width="1.6"/><polygon points="172,24 180,8 188,24" fill="none" stroke="#162A3E" stroke-width="1.6"/><rect x="135" y="19" width="26" height="6" fill="#B81D24"/><circle cx="148" cy="14" r="4" fill="#4A453D" opacity="0.65"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">PADMA BRIDGE CLASHES · 2 KILLED</text></svg>`,
   // #13 SCG floodlit cricket pitch + wickets + red ball
-  13: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#1E352B" rx="2"/><rect x="0" y="27" width="226" height="9" fill="#2E6B47"/><rect x="120" y="29" width="76" height="5" fill="#C7B286"/><line x1="34" y1="32" x2="34" y2="10" stroke="#CBD5E0" stroke-width="1.5"/><rect x="26" y="6" width="16" height="6" fill="#FAF6EE"/><line x1="150" y1="32" x2="150" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="155" y1="32" x2="155" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="160" y1="32" x2="160" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="149" y1="16" x2="161" y2="16" stroke="#E6B85C" stroke-width="1.5"/><circle cx="105" cy="18" r="3.5" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.6"/><path d="M68,26 Q88,10 102,17" fill="none" stroke="#E6B85C" stroke-width="1" stroke-dasharray="2,1.5"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">SCG T20 181–174 · QLD CRASH 4</text></svg>`,
-  // #14 Lusail floodlit F1 car silhouette + checkered flag + football
-  14: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#1B1630" rx="2"/><rect x="0" y="28" width="226" height="8" fill="#3B3846"/><path d="M22,26 L46,26 L56,19 L84,19 L96,24 L106,24 L106,28 L22,28 Z" fill="#49B6A8"/><circle cx="38" cy="29" r="4.5" fill="#111318" stroke="#FAF6EE" stroke-width="1"/><circle cx="88" cy="29" r="4.5" fill="#111318" stroke="#FAF6EE" stroke-width="1"/><rect x="136" y="9" width="6" height="6" fill="#FAF6EE"/><rect x="142" y="9" width="6" height="6" fill="#111318"/><rect x="148" y="9" width="6" height="6" fill="#FAF6EE"/><rect x="136" y="15" width="6" height="6" fill="#111318"/><rect x="142" y="15" width="6" height="6" fill="#FAF6EE"/><rect x="148" y="15" width="6" height="6" fill="#111318"/><circle cx="188" cy="18" r="7" fill="#FAF6EE" stroke="#4B367C" stroke-width="1.5"/><polygon points="188,14 192,17 190,21 186,21 184,17" fill="#111318"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">QATAR GP · ARS 2–2 · MIN 28–14</text></svg>`,
+  13: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#1E352B" rx="2"/><rect x="0" y="27" width="226" height="9" fill="#2E6B47"/><rect x="120" y="29" width="76" height="5" fill="#C7B286"/><line x1="34" y1="32" x2="34" y2="10" stroke="#CBD5E0" stroke-width="1.5"/><rect x="26" y="6" width="16" height="6" fill="#FAF6EE"/><line x1="150" y1="32" x2="150" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="155" y1="32" x2="155" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="160" y1="32" x2="160" y2="16" stroke="#FAF6EE" stroke-width="1.5"/><line x1="149" y1="16" x2="161" y2="16" stroke="#E6B85C" stroke-width="1.5"/><circle cx="105" cy="18" r="3.5" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.6"/><path d="M68,26 Q88,10 102,17" fill="none" stroke="#E6B85C" stroke-width="1" stroke-dasharray="2,1.5"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">SCG T20 · ENGLAND 181/7 – 174/7 AUS</text></svg>`,
+  // #14 Lusail floodlit F1 car silhouette + checkered flag (ONLY F1 Qatar GP)
+  14: `<svg viewBox="0 0 226 48" width="100%" height="39" preserveAspectRatio="none"><rect width="226" height="48" fill="#1B1630" rx="2"/><rect x="0" y="28" width="226" height="8" fill="#3B3846"/><line x1="36" y1="28" x2="36" y2="8" stroke="#CBD5E0" stroke-width="1.2"/><rect x="28" y="6" width="16" height="4" fill="#FAF6EE"/><path d="M38,26 L64,26 L76,19 L106,19 L118,24 L130,24 L130,28 L38,28 Z" fill="#49B6A8"/><circle cx="56" cy="29" r="4.5" fill="#111318" stroke="#FAF6EE" stroke-width="1"/><circle cx="110" cy="29" r="4.5" fill="#111318" stroke="#FAF6EE" stroke-width="1"/><rect x="164" y="9" width="7" height="7" fill="#FAF6EE"/><rect x="171" y="9" width="7" height="7" fill="#111318"/><rect x="178" y="9" width="7" height="7" fill="#FAF6EE"/><rect x="164" y="16" width="7" height="7" fill="#111318"/><rect x="171" y="16" width="7" height="7" fill="#FAF6EE"/><rect x="178" y="16" width="7" height="7" fill="#111318"/><rect x="0" y="35" width="226" height="13" fill="#162A3E"/><text x="6" y="44" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="800" fill="#FAF6EE" letter-spacing="0.4">QATAR GP · ANTONELLI WINS LUSAIL</text></svg>`,
 };
 
 const MEDIUM_CARDS = [
   { id: 4, tag: 'UKRAINE · AIR WAR', badge: 'REPORTED', bcol: '#9B5A12',
     h: 'Ukraine Downs 101 of 140 Drones; Cities Hit',
-    p: 'Overnight swarm strikes Odesa high-rises (1 dead, 3 hurt); guided bomb kills mother in Zaporizhzhia as rescuers pull 14-year-old girl alive. Zelenskyy logs 3,500+ air weapons in a week.',
+    p: 'Overnight barrage targets Odesa high-rises (1 dead, 3 hurt); guided bomb hits Zaporizhzhia center, killing a mother while rescuers pull a 14-year-old girl alive from rubble.',
     src: 'AP · UKRAINE AF · KYIV IND.' },
-  { id: 5, tag: 'YEMEN · GAZA', badge: 'REPORTED', bcol: '#9B5A12',
-    h: 'Saudi Coalition Strikes Ras Isa; Gaza Struck',
-    p: 'Coalition issues civilian evacuation warnings and strikes Houthi port targets as Houthis threaten Jeddah; in northern Gaza, a strike in Jabaliya kills one amid ongoing Gaza City blasts.',
+  { id: 5, tag: 'YEMEN · RED SEA', badge: 'REPORTED', bcol: '#9B5A12',
+    h: 'Saudi-Led Coalition Strikes Ras Isa Port',
+    p: 'Coalition Joint Forces Command issues urgent civilian evacuation warnings around Yemen’s Ras Isa port before striking Houthi military positions amid escalating Red Sea threats.',
     src: 'AP · AL JAZEERA · YENİ ŞAFAK' },
-  { id: 6, tag: 'ISRAEL · POLITICS', badge: 'CONFIRMED', bcol: '#1D6B63',
+  { id: 6, tag: 'TEL AVIV · POLITICS', badge: 'CONFIRMED', bcol: '#1D6B63',
     h: 'Netanyahu & Eisenkot Meet on Unity Cabinet',
-    p: 'Caretaker PM Netanyahu and PM-designate Eisenkot hold high-stakes talks at Tel Aviv Kirya HQ over a rotating national unity coalition; joint statement says key gaps remain unresolved.',
+    p: 'Caretaker PM Netanyahu and opposition leader Eisenkot hold talks at Tel Aviv’s Kirya headquarters over a rotating unity government; joint statement notes key gaps remain.',
     src: 'AP · MEE · REUTERS' },
-  { id: 7, tag: 'UNITED STATES · TRAVEL', badge: 'OFFICIAL', bcol: '#162A3E',
+  { id: 7, tag: 'UNITED STATES · WEATHER', badge: 'OFFICIAL', bcol: '#162A3E',
     h: '63M+ Under Storm Alerts on Return Travel Peak',
-    p: 'High winds, heavy rain and mountain snow disrupt post-Thanksgiving return routes from the Pacific Northwest to Maine as TSA expects 3M+ Sunday airport flyers across a 17.6M stretch.',
+    p: 'High winds, heavy rain and mountain snow snarl post-Thanksgiving return travel across US corridors as TSA expects more than 3 million Sunday flyers across a 17.6M holiday stretch.',
     src: 'NWS · TSA · CBS NEWS' },
-  { id: 8, tag: 'SPACE · ORBITAL', badge: 'CONFIRMED', bcol: '#1D6B63',
+  { id: 8, tag: 'CAPE CANAVERAL · SPACE', badge: 'CONFIRMED', bcol: '#1D6B63',
     h: 'Falcon 9 Launches Cygnus XL Cargo to ISS',
-    p: 'SpaceX Falcon 9 lifts off from Cape Canaveral at 15:47Z carrying Northrop Grumman’s CRS-25 Cygnus XL spacecraft loaded with ~11,000 pounds of science gear and crew supplies.',
+    p: 'A SpaceX Falcon 9 lifts off from Cape Canaveral at 15:47Z carrying Northrop Grumman’s CRS-25 Cygnus XL spacecraft loaded with ~11,000 pounds of science gear and crew supplies.',
     src: 'NASA · SPACEX' },
-  { id: 9, tag: 'OPEC+ · MARKETS', badge: 'OFFICIAL', bcol: '#162A3E',
-    h: 'OPEC+ Delays 2027 Quotas; BTC Near $60K',
-    p: 'Virtual ministers defer 2027 oil baseline decisions until June 2027 amid Iraq dissent and Hormuz risks; Brent crude holds $95.44/bbl (-20% Nov) while Bitcoin hovers near $60K.',
+  { id: 9, tag: 'VIENNA · ENERGY', badge: 'OFFICIAL', bcol: '#162A3E',
+    h: 'OPEC+ Defers 2027 Oil Quota Talks to June',
+    p: 'Virtual OPEC+ ministers postpone 2027 production baseline decisions until June 2027 amid Iraq capacity objections and Hormuz supply risks; Brent crude holds near $95.44/bbl.',
     src: 'OPEC · REUTERS · WAPO' },
   { id: 10, tag: 'SUDAN · CONFLICT', badge: 'REPORTED', bcol: '#9B5A12',
     h: '14 Civilians Killed in West Kordofan Strikes',
-    p: 'Monitors attribute two drone hits on a vehicle and market eatery to the army (SAF denies); IOM warns Kordofan displacement tops 380,000 while Blue Nile doubles past 257,000.',
+    p: 'Monitors blame army drone hits on a civilian vehicle and market eatery (SAF denies); IOM warns violence has displaced more than 380,000 people across the Kordofan region.',
     src: 'IOM · SUDAN TRIBUNE · HINDU' },
-  { id: 11, tag: 'ECUADOR · ELECTION', badge: 'OFFICIAL', bcol: '#162A3E',
+  { id: 11, tag: 'QUITO · ELECTION', badge: 'OFFICIAL', bcol: '#162A3E',
     h: '13.8M Vote in Local Polls Amid El Niño Floods',
-    p: 'Ecuadorians elect 5,749 mayors, prefects and CPCCS officials with >80% prelim turnout despite El Niño mudslides, closed Quito-coast highways, relocated polls and barred opposition.',
+    p: 'Ecuadorians elect 5,749 mayors, prefects and CPCCS officials despite El Niño landslides, closed Quito-coast highways, relocated polling stations and barred opposition lists.',
     src: 'CNE · EL UNIVERSO · GUARDIAN' },
-  { id: 12, tag: 'SOUTH ASIA · CRISIS', badge: 'REPORTED', bcol: '#9B5A12',
-    h: 'Bangladesh Clashes Kill 2; Karachi Toll 16',
-    p: 'BNP and Awami League activists clash near Padma Bridge during a 48-hour lockdown leaving 2 dead; in Pakistan, eight more bodies recovered raise Karachi’s collapse toll to 16.',
+  { id: 12, tag: 'DHAKA · UNREST', badge: 'REPORTED', bcol: '#9B5A12',
+    h: 'Bangladesh Lockdown Clashes Kill Two',
+    p: 'Supporters of ousted PM Sheikh Hasina’s banned Awami League clash with BNP activists near the Padma Bridge toll plaza in Shariatpur, killing two and injuring scores.',
     src: 'AP · BBC · REPUBLIC' },
-  { id: 13, tag: 'OCEANIA · SPORT & NEWS', badge: 'CONFIRMED', bcol: '#1D6B63',
-    h: 'England Clinch Sydney T20; 4 Die in QLD Crash',
-    p: 'England edge Australia 181/7 to 174/7 at the SCG; Western Australia unveils plan to convert Bullsbrook quarantine site into a prison; four teens die in Queensland crash (02:28Z rpt).',
-    src: 'ABC AU · CRICKET AU' },
-  { id: 14, tag: 'GLOBAL SPORT · SUNDAY', badge: 'CONFIRMED', bcol: '#1D6B63',
-    h: 'Antonelli Wins F1 Qatar; Arsenal 2–2 Man City',
-    p: 'Kimi Antonelli leads Mercedes 1–2 by 31s at Lusail (16:00Z); Jurriën Timber’s 83\' goal earns Arsenal a 2–2 draw vs Man City; Vikings beat Falcons 28–14 behind 4 turnovers.',
-    src: 'FIA · BBC · NFL' },
+  { id: 13, tag: 'SYDNEY · CRICKET', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'England Edge Australia at SCG to Clinch T20',
+    p: 'England post 181/7 and hold off Australia (174/7) for a seven-run victory at the Sydney Cricket Ground on Sunday, sealing the four-match T20 international series.',
+    src: 'CRICKET AU · BBC' },
+  { id: 14, tag: 'LUSAIL · MOTOR RACING', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'Antonelli Wins F1 Qatar Grand Prix at Lusail',
+    p: 'Mercedes’ Kimi Antonelli captures his 10th victory of the 2026 season under Lusail floodlights (16:00Z), finishing 31.5s clear of damaged teammate George Russell and Oscar Piastri.',
+    src: 'FIA · FORMULA 1' },
 ];
 
-// 26 additional verified Nov 29 stories (#15-#40) across 3 crisp columns (9 + 9 + 8 = 26)
+// 26 strictly single-story dated Nov 29 briefs (#15-#40) across 3 crisp columns (9 + 9 + 8 = 26)
 const ALSO_COLS = [
   [
-    { id: 15, lead: 'Kharkiv Strikes', text: 'daytime Russian aerial attacks injure 12+ residents, including children', src: 'Kyiv Ind.' },
-    { id: 16, lead: 'Belgorod', badge: 'CLAIM', text: 'governor says 1 dead, 6 hurt; Moscow claims 1,017 Ukrainian drones downed', src: 'AP / MoD' },
-    { id: 17, lead: 'Zelenskyy & Kremlin', text: 'Kyiv open to front-line pause; Peskov faults EU over talks', src: 'AJ / Reuters' },
-    { id: 18, lead: 'Vatican', text: 'Pope Leo XIV leads 1st Advent Sunday Angelus and Acilia parish Mass', src: 'Vatican News' },
-    { id: 19, lead: 'Crete & El Hierro', text: 'Greece rescues 1,000+ migrants; Spain rescues 131+ in Canary boats', src: 'AJ / SER' },
-    { id: 20, lead: 'IEA Energy', text: 'chief Birol warns harsh winter could push European power prices higher', src: 'BBC / Alliance' },
-    { id: 21, lead: 'Sirik Boat', badge: 'CLAIM', text: 'Iran alleges US drone struck fishing vessel with three aboard off coast', src: 'Al Jazeera' },
-    { id: 22, lead: 'Pakistan–Saudi', text: 'Islamabad deploys defensive troops to Riyadh; coalition backs UN roadmap', src: 'AP / Reuters' },
-    { id: 23, lead: 'Myanmar Toll', badge: '1ST RPT', text: 'first Sunday AP tally puts Rakhine & Kayah airstrike dead at 70+', src: 'AP' },
+    { id: 15, lead: 'Belgorod', badge: 'CLAIM', text: 'governor reports 1 dead, 6 hurt; Moscow claims 1,017 drones downed', src: 'AP / MoD' },
+    { id: 16, lead: 'Zelenskyy', text: 'signals openness to front-line ceasefire without legal recognition', src: 'Al Jazeera' },
+    { id: 17, lead: 'Vatican', text: 'Pope Leo XIV leads 1st Advent Sunday Angelus in St. Peter’s Square', src: 'Vatican' },
+    { id: 18, lead: 'Crete', text: 'Greek authorities rescue 1,000+ migrants; Gavdos boat wreck kills several', src: 'Al Jazeera' },
+    { id: 19, lead: 'El Hierro', text: 'Spanish rescuers bring ashore 131+ migrants from two Canary boats', src: 'Cadena SER' },
+    { id: 20, lead: 'IEA Energy', text: 'chief Fatih Birol warns harsh winter could push EU power prices higher', src: 'BBC' },
+    { id: 21, lead: 'Gaza', text: 'Israeli strike in Jabaliya kills one, Gaza health officials report', src: 'AP' },
+    { id: 22, lead: 'Sirik Boat', badge: 'CLAIM', text: 'Iran alleges US drone struck fishing vessel with three aboard', src: 'Al Jazeera' },
+    { id: 23, lead: 'Pakistan–Saudi', text: 'Islamabad announces defensive troop deployment to Saudi Arabia', src: 'AP' },
   ],
   [
-    { id: 24, lead: 'Bay of Bengal', text: 'Bangladesh rescuers save 300+ incl. Rohingya from distressed vessel', src: 'The Star' },
-    { id: 25, lead: 'India Parliament', text: 'opposition rallies ahead of special 543→850 Lok Sabha seat bill', src: 'The Hindu' },
-    { id: 26, lead: 'South Korea', text: 'Pres. Lee calls China–North Korea summit desirable though hard to predict', src: 'Reuters' },
-    { id: 27, lead: 'Samsung Robot', badge: '1ST RPT', text: 'first Reuters report sets January CES debut for humanoid robot', src: 'Reuters' },
-    { id: 28, lead: 'Japan Cup & Hibakusha', text: 'Ombudsman wins Tokyo (06:40Z); 3 A-bomb survivors fly to UN', src: 'JRA / Nippon' },
-    { id: 29, lead: 'Nigeria', text: 'unions threaten strike over unpaid ₦70K allowance; Lassa deaths hit 278', src: 'Guardian NG' },
-    { id: 30, lead: 'South Africa', text: 'thousands pack FNB Stadium for prayer; rand nears 25-yr Nov low', src: 'SABC' },
-    { id: 31, lead: 'Eastern DRC', text: 'insecurity forces medical teams out as Ebola cases pass 12,000', src: 'Local Rpts' },
-    { id: 32, lead: 'Libya–Turkey', text: 'commander Khalifa Haftar meets Erdoğan in Ankara on reunification', src: 'Anadolu' },
+    { id: 24, lead: 'Karachi', text: 'eight more bodies recovered raise building-collapse death toll to 16', src: 'AP' },
+    { id: 25, lead: 'Myanmar', badge: '1ST RPT', text: 'first Sunday AP tally puts Rakhine & Kayah airstrike dead at 70+', src: 'AP' },
+    { id: 26, lead: 'Bay of Bengal', text: 'Bangladesh rescuers save 300+ incl. Rohingya from distressed boat', src: 'The Star' },
+    { id: 27, lead: 'Taiwan', text: 'Taipei urges Beijing to respect democracy (02:02Z); Beijing vows unity', src: 'Reuters' },
+    { id: 28, lead: 'South Korea', text: 'Pres. Lee calls China–North Korea summit desirable yet hard to predict', src: 'Reuters' },
+    { id: 29, lead: 'Samsung Robot', badge: '1ST RPT', text: 'first Reuters report sets January CES debut for humanoid robot', src: 'Reuters' },
+    { id: 30, lead: 'Japan Cup', text: 'Ombudsman wins Tokyo Grade 1 race at 06:40Z (15:40 JST)', src: 'JRA' },
+    { id: 31, lead: 'Nigeria', text: 'labor unions threaten strike over unpaid ₦70,000 transport allowance', src: 'Guardian NG' },
+    { id: 32, lead: 'South Africa', text: 'thousands pack FNB Stadium for National Day of Prayer rally', src: 'SABC' },
   ],
   [
-    { id: 33, lead: 'US Tariffs', text: 'USTR proposes Section 301 duties on 14 partners incl. 20% on China', src: 'KPMG' },
-    { id: 34, lead: 'Toronto Police', text: 'disrupt downtown event linked to newly listed Masar Badil group', src: 'CP24' },
-    { id: 35, lead: 'Mexico & Brazil', text: 'UN envoy Albanese lands in Mexico; Brazil Congress advances fiscal bills', src: 'Hindu / LN' },
-    { id: 36, lead: 'Gold & ETFs', text: 'gold rebounds +4% ahead of Fed; Nov Bitcoin ETF outflows hit $5.5B', src: 'Invezz / Decrypt' },
-    { id: 37, lead: 'Climate & Kīlauea', text: '20-storm Pacific hurricane season wraps; polar vortex & summit inflate', src: 'NOAA / USGS' },
-    { id: 38, lead: 'Premier League & NFL', text: 'Everton 1–1 Liverpool; Giants rally past Colts; Bengals win', src: 'BBC / NFL' },
-    { id: 39, lead: 'NZ vs India Test', text: 'New Zealand build 243-run lead over India at Sunday stumps', src: 'Reuters' },
-    { id: 40, lead: 'Aus PGA & Music', badge: '1ST RPT', text: 'Dellingshausen wins golf; AP reports Mike Love died Sat (04:48Z)', src: 'Reuters / AP' },
+    { id: 33, lead: 'Eastern DRC', text: 'worsening conflict forces medical teams out as Ebola tops 12,000 cases', src: 'Local Rpts' },
+    { id: 34, lead: 'US Tariffs', text: 'USTR proposes Section 301 duties on 14 partners incl. 20% on China', src: 'KPMG' },
+    { id: 35, lead: 'Brazil', text: 'Congress advances fiscal measures as Lula courts indigenous leaders', src: 'LatinNews' },
+    { id: 36, lead: 'Bitcoin', text: 'BTC hovers near $60K after record $5.5B November US ETF outflows', src: 'Decrypt' },
+    { id: 37, lead: 'Queensland', badge: '1ST RPT', text: 'four teenagers die in Lockyer Valley highway crash (02:28Z report)', src: 'ABC News' },
+    { id: 38, lead: 'Premier League', text: 'Arsenal draw 2–2 with Man City on Jurriën Timber’s 83rd-minute goal', src: 'BBC' },
+    { id: 39, lead: 'NFL Week 12', text: 'Minnesota Vikings defeat Atlanta Falcons 28–14 behind four turnovers', src: 'NFL' },
+    { id: 40, lead: 'Music', badge: '1ST RPT', text: 'AP reports Beach Boys co-founder Mike Love died Saturday (04:48Z)', src: 'AP' },
   ],
 ];
 
@@ -316,17 +307,17 @@ function buildHighContrastMapSvg() {
 }
 
 const REG_PILLS = [
-  ['EUROPE 8', '#1D568C'],
+  ['EUROPE 9', '#1D568C'],
   ['MIDEAST 6', '#B81D24'],
-  ['E. ASIA 4', '#162A3E'],
   ['S./SE ASIA 4', '#9B5A12'],
+  ['E. ASIA 4', '#162A3E'],
   ['AFRICA 4', '#7C3E1D'],
-  ['N. AMERICA 4', '#2E5B88'],
-  ['LAT. AM. 2', '#3B6E3C'],
+  ['AMERICAS 4', '#2E5B88'],
   ['OCEANIA 2', '#1D6B63'],
   ['MARKETS 2', '#8A4F0E'],
-  ['SPORT & SCI 4', '#4B367C'],
-]; // 8+6+4+4+4+4+2+2+2+4 = 40!
+  ['SPACE/ART 2', '#0E5A5A'],
+  ['SPORT 3', '#4B367C'],
+]; // 9+6+4+4+4+4+2+2+2+3 = 40!
 
 const html = `<!doctype html>
 <html>
@@ -722,15 +713,15 @@ const html = `<!doctype html>
     <div class="hero-card red">
       <div>
         <div class="card-top">
-          <span class="card-tag"><span class="num-dot">1</span>SPAIN · ELECTION</span>
-          <span class="vpill" style="background:#162A3E">FINAL</span>
+          <span class="card-tag"><span class="num-dot">1</span>MADRID · ELECTION</span>
+          <span class="vpill" style="background:#162A3E">PROVISIONAL</span>
         </div>
         ${buildHemicycleSvg()}
         <div class="hero-h">Right Bloc Wins Majority; Sánchez Concedes</div>
-        <div class="hero-p">Feijóo’s PP (133 seats) and far-right Vox (52) clear the 176-seat threshold in the 350-seat Congress; PSOE drops to 115 (~73–79% turnout).</div>
+        <div class="hero-p">Feijóo’s PP (133 seats) and far-right Vox (52) reach 185 seats in the 350-seat Congress; PSOE drops to 115 as PM Pedro Sánchez concedes defeat.</div>
       </div>
       <div>
-        <div class="why"><b>WHY IT MATTERS:</b> Ends eight years of Socialist rule and opens Spain’s door to a far-right cabinet partner for the first time since 1975.</div>
+        <div class="why"><b>WHY IT MATTERS:</b> Ends eight years of Socialist rule and opens Spain’s door to its first far-right coalition partner since 1975.</div>
         <div class="src">EL PAÍS · GUARDIAN · REUTERS</div>
       </div>
     </div>
@@ -743,10 +734,10 @@ const html = `<!doctype html>
         </div>
         ${buildHormuzHeroSvg()}
         <div class="hero-h">Iran Claims 3 Tankers Hit Sea Mines Off Hormuz</div>
-        <div class="hero-p">IRGC reports blasts near Oman including a 2M-barrel supertanker and abandoned third ship; international maritime monitors lack proof.</div>
+        <div class="hero-p">IRGC reports three tankers struck naval mines off Oman, including a crude supertanker and abandoned third ship; international monitors lack proof.</div>
       </div>
       <div>
-        <div class="why"><b>WHY IT MATTERS:</b> Sustains Gulf shipping risk premia above $95/bbl even as OPEC+ defers 2027 oil quota talks until June.</div>
+        <div class="why"><b>WHY IT MATTERS:</b> Keeps war-risk insurance and shipping fears elevated across the world’s busiest oil chokepoint.</div>
         <div class="src">IRGC · AP · REUTERS</div>
       </div>
     </div>
@@ -754,16 +745,16 @@ const html = `<!doctype html>
     <div class="hero-card">
       <div>
         <div class="card-top">
-          <span class="card-tag"><span class="num-dot" style="background:#162A3E">3</span>SWISS VOTE · STRAIT</span>
+          <span class="card-tag"><span class="num-dot" style="background:#162A3E">3</span>BERN · REFERENDUM</span>
           <span class="vpill" style="background:#1D6B63">CONFIRMED</span>
         </div>
         ${buildSwissHeroSvg()}
-        <div class="hero-h">Swiss Ease Arms Exports; Taipei Urges Dialogue</div>
-        <div class="hero-p">Voters back looser War Materiel rules 54.3%–45.7% for 36 allies; Taipei asks Beijing to respect local voters after Nov 28 polls.</div>
+        <div class="hero-h">Swiss Voters Pass Looser Arms-Export Rules</div>
+        <div class="hero-p">Switzerland backs War Materiel Act amendments 54.3%–45.7% (~48% turnout), easing arms exports and re-exports to 36 Western partner states.</div>
       </div>
       <div>
-        <div class="why"><b>WHY IT MATTERS:</b> Reintegrates Swiss defense suppliers into Western pipelines while Beijing insists reunification remains inevitable.</div>
-        <div class="src">SWI · REUTERS · AL JAZEERA</div>
+        <div class="why"><b>WHY IT MATTERS:</b> Reintegrates Swiss defense suppliers into European pipelines while keeping direct arms transfers to active war zones banned.</div>
+        <div class="src">SWI · GUARDIAN · REUTERS</div>
       </div>
     </div>
   </div>
@@ -816,7 +807,7 @@ const html = `<!doctype html>
     <div class="dc-top">
       <div class="dc-pills">
         <span class="dc-tag">DATE CHECK</span>
-        <span class="kp" style="background:#162A3E">FINAL / OFFICIAL</span>
+        <span class="kp" style="background:#162A3E">PROVISIONAL / OFFICIAL</span>
         <span class="kp" style="background:#1D6B63">CONFIRMED</span>
         <span class="kp" style="background:#9B5A12">REPORTED / 1ST RPT</span>
         <span class="kp" style="background:#B81D24">CLAIM (UNVERIFIED)</span>
