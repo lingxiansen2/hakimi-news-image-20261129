@@ -5,239 +5,62 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Verified 29 November 2026 (00:00-23:59 UTC) dispatches mapped 1-to-1 to map pins.
-const STORIES = [
-  // Col 1: Europe & Ukraine (01-11)
-  { id: 1, col: 0, region: 'EUROPE & UKRAINE', cat: 'politics', lon: -3.7, lat: 40.4, zoom: true,
-    lead: 'SPAIN VOTE', text: 'Right bloc wins snap election; PP takes 133 seats, Vox 52 (185 vs 176 maj); Sánchez concedes.' },
-  { id: 2, col: 0, region: 'EUROPE & UKRAINE', cat: 'politics', lon: 7.4, lat: 46.9, zoom: true,
-    lead: 'SWISS VOTE', text: 'Voters back looser arms-export rules 54.3%–45.7% (~48% turnout) for 36 partner states.' },
-  { id: 3, col: 0, region: 'EUROPE & UKRAINE', cat: 'conflict', lon: 30.7, lat: 46.5, zoom: true,
-    lead: 'ODESA', text: 'Russian overnight strike hits high-rises & warehouses; 1 killed, 3 wounded (09:05Z AP).' },
-  { id: 4, col: 0, region: 'EUROPE & UKRAINE', cat: 'conflict', lon: 35.1, lat: 47.8, zoom: true,
-    lead: 'ZAPORIZHZHIA', text: 'Guided bomb strikes city center, killing mother; 14-year-old girl pulled alive from rubble.' },
-  { id: 5, col: 0, region: 'EUROPE & UKRAINE', cat: 'conflict', lon: 36.2, lat: 50.0, zoom: true,
-    lead: 'KHARKIV', text: 'Daytime Russian aerial strikes injure over a dozen residents, including young children.' },
-  { id: 6, col: 0, region: 'EUROPE & UKRAINE', cat: 'conflict', lon: 30.5, lat: 50.4, zoom: true,
-    lead: 'KYIV DRONES', text: 'Ukraine says 101 of 140 drones downed; Zelenskyy counts 3,500+ air weapons in a week.' },
-  { id: 7, col: 0, region: 'EUROPE & UKRAINE', cat: 'conflict', lon: 36.6, lat: 50.6, zoom: true,
-    lead: 'BELGOROD', text: 'Governor reports 1 dead, 6 hurt; Moscow claims 1,017 Ukrainian drones stopped overnight.' },
-  { id: 8, col: 0, region: 'EUROPE & UKRAINE', cat: 'politics', lon: 34.0, lat: 49.0, zoom: true,
-    lead: 'CEASEFIRE BID', text: 'Zelenskyy says Ukraine could consider a front-line pause without ceding legal sovereignty.' },
-  { id: 9, col: 0, region: 'EUROPE & UKRAINE', cat: 'economy', lon: -0.1, lat: 51.5, zoom: true,
-    lead: 'IEA ENERGY', text: 'Chief Birol warns harsh winter could spike EU power prices; no return to pre-war normal.' },
-  { id: 10, col: 0, region: 'EUROPE & UKRAINE', cat: 'society', lon: 25.1, lat: 35.3, zoom: true,
-    lead: 'CRETE RESCUE', text: 'Greek authorities rescue 190 migrants from three boats off Crete (11:55Z Reuters).' },
-  { id: 11, col: 0, region: 'EUROPE & UKRAINE', cat: 'society', lon: -18.0, lat: 27.8, zoom: false,
-    lead: 'EL HIERRO', text: 'Spanish rescuers bring ashore 131+ migrants from two boats off Canary Islands (09:36Z).' },
-
-  // Col 2: Middle East (12-18) + Africa (19-22)
-  { id: 12, col: 1, region: 'MIDDLE EAST', cat: 'conflict', lon: 56.3, lat: 26.4, zoom: true,
-    lead: 'HORMUZ MINES', text: 'Iran IRGC claims 3 oil tankers hit sea mines off Oman; monitors lack independent proof.' },
-  { id: 13, col: 1, region: 'MIDDLE EAST', cat: 'conflict', lon: 57.1, lat: 25.9, zoom: true,
-    lead: 'SIRIK BOAT', text: 'Iran alleges US drone struck fishing boat with 3 aboard off Sirik (Iranian claim).' },
-  { id: 14, col: 1, region: 'MIDDLE EAST', cat: 'conflict', lon: 42.8, lat: 15.1, zoom: true,
-    lead: 'RAS ISA PORT', text: 'Saudi coalition issues civilian warnings and strikes Houthi port targets in Yemen.' },
-  { id: 15, col: 1, region: 'MIDDLE EAST', cat: 'conflict', lon: 39.2, lat: 21.5, zoom: true,
-    lead: 'JEDDAH THREAT', text: 'Houthis threaten Red Sea ports as coalition mounts response; UN roadmap offer voiced.' },
-  { id: 16, col: 1, region: 'MIDDLE EAST', cat: 'politics', lon: 46.7, lat: 24.7, zoom: true,
-    lead: 'SAUDI / PAKISTAN', text: 'Pakistan announces defensive troop deployment to Saudi Arabia (07:07Z AP).' },
-  { id: 17, col: 1, region: 'MIDDLE EAST', cat: 'conflict', lon: 34.5, lat: 31.5, zoom: true,
-    lead: 'GAZA / JABALIYA', text: 'Strike kills 1 in Jabaliya, Gaza health officials say (08:52Z); Gaza City also hit.' },
-  { id: 18, col: 1, region: 'MIDDLE EAST', cat: 'politics', lon: 34.8, lat: 32.1, zoom: true,
-    lead: 'TEL AVIV TALKS', text: 'Netanyahu & Eisenkot meet at Kirya on rotating unity cabinet; key gaps remain.' },
-  { id: 19, col: 1, region: 'AFRICA', cat: 'conflict', lon: 28.4, lat: 12.1, zoom: false,
-    lead: 'WEST KORDOFAN', text: 'Monitors say two army drone strikes killed 14 civilians in car & market; SAF denies.' },
-  { id: 20, col: 1, region: 'AFRICA', cat: 'society', lon: 34.3, lat: 11.8, zoom: false,
-    lead: 'SUDAN DISPLACED', text: 'IOM reports Kordofan displaced top 380,000 as Blue Nile doubles past 257,000.' },
-  { id: 21, col: 1, region: 'AFRICA', cat: 'society', lon: 7.5, lat: 9.1, zoom: false,
-    lead: 'NIGERIA', text: 'Unions threaten strike over unpaid ₦70K allowance; Lassa fever deaths reach 278.' },
-  { id: 22, col: 1, region: 'AFRICA', cat: 'economy', lon: 28.0, lat: -26.2, zoom: false,
-    lead: 'SOUTH AFRICA', text: 'Thousands pray at FNB Stadium as rand heads for worst Nov in 25 yrs; DRC Ebola tops 12K.' },
-
-  // Col 3: Americas (23-27) + Markets, Tech & Science (28-33)
-  { id: 23, col: 2, region: 'AMERICAS', cat: 'society', lon: -98.5, lat: 39.8, zoom: false,
-    lead: 'US STORMS', text: '63M+ under wind, snow & rain alerts as post-Thanksgiving return travel peaks.' },
-  { id: 24, col: 2, region: 'AMERICAS', cat: 'society', lon: -77.0, lat: 38.9, zoom: false,
-    lead: 'US AIRPORTS', text: 'TSA screens 3M+ Sunday flyers (17.6M holiday total) amid delays & coastal flood risk.' },
-  { id: 25, col: 2, region: 'AMERICAS', cat: 'economy', lon: -87.6, lat: 41.9, zoom: false,
-    lead: 'US TARIFFS', text: 'Trade tensions mount as USTR targets 14 partners incl. up to 20% duties on China.' },
-  { id: 26, col: 2, region: 'AMERICAS', cat: 'politics', lon: -78.5, lat: -0.2, zoom: false,
-    lead: 'ECUADOR POLLS', text: '13.8M voters pick 5,749 local posts (~40% midday, >80% est.) amid El Niño floods.' },
-  { id: 27, col: 2, region: 'AMERICAS', cat: 'politics', lon: -47.9, lat: -15.8, zoom: false,
-    lead: 'BRAZIL FISCAL', text: 'Congress advances key fiscal bills as Lula meets indigenous leaders on policy.' },
-  { id: 28, col: 2, region: 'MARKETS & SCIENCE', cat: 'economy', lon: 16.4, lat: 48.2, zoom: true,
-    lead: 'OPEC+ DELAY', text: 'Virtual ministers defer 2027 oil quota deal to June 2027 amid Hormuz & Iraq rift.' },
-  { id: 29, col: 2, region: 'MARKETS & SCIENCE', cat: 'economy', lon: -74.0, lat: 40.7, zoom: false,
-    lead: 'OIL & GOLD', text: 'Brent holds $95.44/bbl (-20% in Nov from $118 peak); gold rebounds +4% pre-Fed.' },
-  { id: 30, col: 2, region: 'MARKETS & SCIENCE', cat: 'economy', lon: -122.4, lat: 37.8, zoom: false,
-    lead: 'BITCOIN / ETF', text: 'BTC hovers near $60K after $5.5B Nov ETF exits; MSCI drops Strategy on Monday.' },
-  { id: 31, col: 2, region: 'MARKETS & SCIENCE', cat: 'science', lon: -80.6, lat: 28.5, zoom: false,
-    lead: 'CRS-25 LAUNCH', text: 'SpaceX Falcon 9 lifts Cygnus XL with ~11,000 lbs of ISS cargo at 15:47Z.' },
-  { id: 32, col: 2, region: 'MARKETS & SCIENCE', cat: 'science', lon: 127.0, lat: 37.3, zoom: false,
-    lead: 'SAMSUNG ROBOT', text: 'First Reuters report (03:30Z): Samsung sets Jan CES debut for first humanoid robot.' },
-  { id: 33, col: 2, region: 'MARKETS & SCIENCE', cat: 'science', lon: -155.3, lat: 19.4, zoom: false,
-    lead: 'CLIMATE & KĪLAUEA', text: '20-storm Pacific hurricane season wraps; polar vortex shifts; Kīlauea inflates.' },
-
-  // Col 4: Asia-Pacific (34-40) + Sport & Culture (41-44)
-  { id: 34, col: 3, region: 'ASIA-PACIFIC', cat: 'conflict', lon: 90.3, lat: 23.2, zoom: false,
-    lead: 'BANGLADESH', text: '2 killed, scores hurt in BNP–Awami League clashes during 48-hour lockdown (11:55Z).' },
-  { id: 35, col: 3, region: 'ASIA-PACIFIC', cat: 'society', lon: 92.0, lat: 20.5, zoom: false,
-    lead: 'BAY OF BENGAL', text: 'Bangladesh rescuers save 300+ people, incl. Rohingya refugees, from distressed boat.' },
-  { id: 36, col: 3, region: 'ASIA-PACIFIC', cat: 'society', lon: 67.0, lat: 24.9, zoom: false,
-    lead: 'KARACHI TOLL', text: 'Building-collapse death toll rises to 16 as 8 more bodies recovered (10:48Z AP).' },
-  { id: 37, col: 3, region: 'ASIA-PACIFIC', cat: 'conflict', lon: 96.2, lat: 19.8, zoom: false,
-    lead: 'MYANMAR TOLL', text: 'First Sunday AP count (06:31Z) puts junta airstrike deaths in Rakhine/Kayah at 70+.' },
-  { id: 38, col: 3, region: 'ASIA-PACIFIC', cat: 'politics', lon: 121.5, lat: 25.0, zoom: false,
-    lead: 'TAIWAN / CHINA', text: 'Taipei urges Beijing to respect local vote (02:02Z); Beijing insists on reunification.' },
-  { id: 39, col: 3, region: 'ASIA-PACIFIC', cat: 'politics', lon: 127.0, lat: 37.6, zoom: false,
-    lead: 'SEOUL / KOREA', text: 'Pres. Lee calls China–North Korea summit desirable though hard to predict (07:46Z).' },
-  { id: 40, col: 3, region: 'ASIA-PACIFIC', cat: 'sport', lon: 151.2, lat: -33.9, zoom: false,
-    lead: 'OCEANIA', text: 'QLD teen crash kills 4 (02:28Z); WA prison plan; England clinch SCG T20; NZ +243.' },
-  { id: 41, col: 3, region: 'SPORT & CULTURE', cat: 'sport', lon: 51.4, lat: 25.5, zoom: true,
-    lead: 'F1 QATAR GP', text: 'Antonelli wins Lusail GP by 31s (16:00Z) ahead of Russell & Piastri; Mercedes 1–2.' },
-  { id: 42, col: 3, region: 'SPORT & CULTURE', cat: 'sport', lon: -1.8, lat: 52.8, zoom: true,
-    lead: 'PREMIER LEAGUE', text: 'Arsenal 2–2 Man City on late Timber goal (83\'); Everton 1–1 Liverpool in derby.' },
-  { id: 43, col: 3, region: 'SPORT & CULTURE', cat: 'sport', lon: -93.3, lat: 45.0, zoom: false,
-    lead: 'NFL WEEK 12', text: 'Vikings beat Falcons 28–14 behind 4 turnovers; Giants rally late past Colts.' },
-  { id: 44, col: 3, region: 'SPORT & CULTURE', cat: 'sport', lon: 139.7, lat: 35.7, zoom: false,
-    lead: 'TOKYO & MUSIC', text: 'Ombudsman wins Japan Cup (06:40Z); AP reports Beach Boys co-founder Mike Love died.' },
+// Featured 14 map pins (matching Hero Cards 1-3 and Medium Cards 4-14)
+const FEATURED_PINS = [
+  { id: 1, lon: -3.7, lat: 40.4, dx: -10, dy: 4, col: '#1D568C' },   // Spain
+  { id: 2, lon: 56.3, lat: 26.4, dx: 9, dy: -7, col: '#B81D24' },    // Hormuz
+  { id: 3, lon: 7.4, lat: 46.9, dx: -5, dy: -7, col: '#162A3E' },    // Swiss
+  { id: 4, lon: 30.5, lat: 50.4, dx: 3, dy: -13, col: '#B81D24' },   // Ukraine
+  { id: 5, lon: 42.8, lat: 15.1, dx: 5, dy: 8, col: '#B81D24' },     // Yemen / Red Sea
+  { id: 6, lon: 34.8, lat: 32.1, dx: -11, dy: 1, col: '#162A3E' },   // Tel Aviv
+  { id: 7, lon: -96.0, lat: 39.5, dx: -4, dy: -3, col: '#9B5A12' },  // US Storms
+  { id: 8, lon: -80.6, lat: 28.5, dx: 5, dy: 7, col: '#1D6B63' },    // CRS-25 SpaceX
+  { id: 9, lon: 16.4, lat: 48.2, dx: 11, dy: -2, col: '#9B5A12' },   // OPEC+ / Markets
+  { id: 10, lon: 28.4, lat: 12.1, dx: -5, dy: 6, col: '#B81D24' },   // Sudan
+  { id: 11, lon: -78.5, lat: -0.2, dx: -4, dy: 0, col: '#162A3E' },  // Ecuador
+  { id: 12, lon: 90.3, lat: 23.2, dx: 0, dy: -2, col: '#B81D24' },   // Bangladesh / Karachi
+  { id: 13, lon: 151.2, lat: -33.9, dx: 0, dy: 0, col: '#1D6B63' },  // Oceania
+  { id: 14, lon: 51.4, lat: 25.5, dx: 0, dy: 11, col: '#4B367C' },   // F1 Qatar GP
 ];
 
-// Accurate Natural Earth-style world landmass polygons [lon, lat]
 const LAND_POLYGONS = [
-  // North & Central America
   [[-168,66],[-162,70],[-150,70],[-136,69],[-126,70],[-112,69],[-96,68],[-92,62],[-80,62],[-78,53],[-83,51],[-78,46],[-66,47],[-60,46],[-67,44],[-70,42],[-74,40],[-76,35],[-81,31],[-80,25],[-82,25],[-83,29],[-89,30],[-97,26],[-96,19],[-90,21],[-87,21],[-88,16],[-83,15],[-83,10],[-78,8],[-80,7],[-85,10],[-92,15],[-98,16],[-105,20],[-110,24],[-114,31],[-111,24],[-117,32],[-122,38],[-124,43],[-124,49],[-131,54],[-138,59],[-148,60],[-154,57],[-162,55],[-166,60],[-161,63],[-166,65]],
-  // Greenland
   [[-55,60],[-44,60],[-34,68],[-20,74],[-18,81],[-38,83],[-60,81],[-72,77],[-56,72],[-52,66]],
-  // Baffin / Arctic Islands
-  [[-96,74],[-80,73],[-64,67],[-75,63],[-85,68]],
-  // South America
   [[-78,9],[-74,11],[-70,12],[-62,10],[-52,5],[-48,0],[-35,-6],[-38,-13],[-40,-21],[-48,-26],[-53,-33],[-58,-38],[-65,-42],[-67,-50],[-69,-55],[-74,-52],[-74,-43],[-72,-35],[-71,-22],[-77,-12],[-81,-5],[-79,2]],
-  // UK & Ireland
   [[-6,50],[1,51],[1,53],[-2,56],[-5,58],[-6,55],[-4,52]],
-  [[-10,52],[-6,52],[-6,55],[-9,54]],
-  // Europe + Asia + Middle East (mainland Eurasia)
   [[-9,37],[-9,43],[-2,43],[-4,48],[2,51],[8,54],[8,57],[10,55],[13,54],[19,55],[21,59],[28,60],[22,64],[14,68],[20,70],[30,70],[42,68],[50,69],[66,70],[74,73],[95,76],[112,74],[136,72],[162,70],[178,66],[164,60],[160,52],[152,58],[141,53],[136,44],[129,40],[126,35],[128,38],[124,40],[118,39],[122,37],[120,34],[122,30],[118,24],[110,20],[108,16],[109,11],[104,10],[100,13],[103,2],[100,6],[98,14],[95,16],[90,22],[85,20],[80,10],[77,8],[73,19],[69,23],[64,25],[57,26],[55,25],[51,26],[49,30],[56,22],[59,22],[54,17],[45,13],[43,13],[39,20],[35,28],[33,31],[36,36],[27,37],[26,40],[24,38],[22,37],[20,40],[14,45],[16,41],[18,40],[16,38],[12,42],[9,44],[4,43],[0,39],[-5,36]],
-  // Scandinavia fix (joined cleanly above via Jutland/Baltic, add Sweden/Norway peninsula detail)
   [[5,59],[8,58],[12,56],[16,56],[19,60],[22,65],[28,60],[32,68],[25,71],[16,69],[10,64],[5,61]],
-  // Africa
   [[-17,15],[-13,28],[-6,36],[10,37],[11,33],[20,31],[32,31],[35,27],[40,16],[43,12],[51,12],[48,4],[41,-2],[40,-11],[35,-20],[33,-26],[28,-33],[18,-34],[15,-26],[12,-14],[12,-6],[9,4],[2,6],[-8,5],[-15,11]],
-  // Madagascar
   [[44,-25],[47,-25],[50,-15],[49,-12],[45,-17]],
-  // Sri Lanka
-  [[80,9],[82,8],[81,6],[80,7]],
-  // Japan
   [[130,31],[133,34],[137,35],[141,38],[141,41],[145,44],[142,45],[140,41],[136,37],[131,34]],
-  // Taiwan
   [[120,22],[121.5,22],[122,25],[120.5,25]],
-  // Philippines
-  [[120,18],[122,18],[123,14],[126,8],[122,7],[120,14]],
-  // Sumatra / Java
   [[95,5],[105,-5],[114,-8],[114,-7],[104,-2],[98,3]],
-  // Borneo
   [[109,-2],[117,-3],[119,5],[115,6],[110,1]],
-  // New Guinea
-  [[132,-2],[141,-2],[150,-10],[144,-8],[135,-5]],
-  // Australia
   [[114,-22],[122,-17],[130,-12],[136,-12],[136,-15],[141,-17],[142,-11],[146,-17],[153,-26],[151,-34],[147,-38],[140,-38],[136,-35],[130,-32],[122,-34],[115,-34],[114,-26]],
-  // Tasmania
-  [[145,-41],[148,-41],[148,-43],[145,-43]],
-  // New Zealand
   [[173,-35],[178,-37],[175,-41],[173,-40]],
   [[171,-41],[174,-42],[169,-46],[166,-46]],
 ];
 
-// World map projection: viewBox 0..680 x 0..192
-function projWorld(lon, lat) {
-  const x = 8 + ((lon + 170) / 350) * 664;
-  const y = 6 + ((74 - lat) / 130) * 180;
-  return [x, y];
-}
-
-// Zoom inset projection (Europe & Middle East): box x=6..182, y=92..188
-// Covers lon -12..62 (74 deg), lat 10..57 (47 deg) so Yemen (14) & UK (42) sit comfortably inside
-const ZOOM_BOX = { x: 6, y: 92, w: 176, h: 96 };
-function projZoom(lon, lat) {
-  const x = ZOOM_BOX.x + ((lon - (-12)) / 74) * ZOOM_BOX.w;
-  const y = ZOOM_BOX.y + ((57 - lat) / 47) * ZOOM_BOX.h;
-  return [x, y];
-}
-
-function polyPath(pts, proj) {
-  return pts.map(([lon, lat], i) => {
-    const [x, y] = proj(lon, lat);
-    return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ') + ' Z';
-}
-
-function catColor(cat) {
-  if (cat === 'conflict') return '#B81D24';
-  if (cat === 'politics') return '#162A3E';
-  if (cat === 'economy') return '#9B5A12';
-  if (cat === 'science') return '#1D6B63';
-  if (cat === 'sport') return '#4B367C';
-  return '#4A5568';
-}
-
-// Non-overlapping label offsets for world pins (zoom:false) and zoom pins (zoom:true)
-// Format: [dx, dy] from dot center to pill center (0,0 = pin sits directly on city)
-const WORLD_OFFSETS = {
-  11: [0, 0],
-  19: [-8, -6], 20: [10, 4], 21: [0, 0], 22: [0, 0],
-  23: [-8, -4], 24: [-6, 12], 25: [0, -11], 26: [-8, 4], 27: [0, 0],
-  29: [15, -5], 30: [0, 0], 31: [8, 9], 32: [-12, 8], 33: [0, 0],
-  34: [-8, -7], 35: [8, 7], 36: [0, 0], 37: [10, -2], 38: [0, 0], 39: [10, -10], 40: [0, 0],
-  43: [0, 10], 44: [12, 4],
-};
-
-// Zoom inset manual clean positions [dx, dy] so all 20 Europe/Mideast pins have zero overlap!
-const ZOOM_OFFSETS = {
-  1: [-4, 4],
-  2: [-4, 5],
-  3: [-11, 10],
-  4: [10, 10],
-  5: [14, -2],
-  6: [-12, -8],
-  7: [12, -15],
-  8: [0, 0],
-  9: [-13, -3],
-  10: [-10, 8],
-  12: [2, -13],
-  13: [13, 5],
-  14: [-11, -3],
-  15: [-14, -4],
-  16: [-10, -9],
-  17: [-12, 6],
-  18: [11, -4],
-  28: [10, -9],
-  41: [9, 10],
-  42: [10, -10],
-};
-
 function buildHemicycleSvg() {
-  // 350 seats in 7 concentric arcs, ordered left-to-right:
-  // PSOE (115, #B81D24), Others (50, #9A948A), PP (133, #1D568C), Vox (52, #3B6E3C)
   const rows = [
-    { r: 30, n: 32 },
-    { r: 39, n: 38 },
-    { r: 48, n: 44 },
-    { r: 57, n: 50 },
-    { r: 66, n: 56 },
-    { r: 75, n: 62 },
-    { r: 84, n: 68 },
-  ]; // sum = 350!
+    { r: 21, n: 32 },
+    { r: 27, n: 38 },
+    { r: 33, n: 44 },
+    { r: 39, n: 50 },
+    { r: 45, n: 56 },
+    { r: 51, n: 62 },
+    { r: 57, n: 68 },
+  ]; // 350 seats
   const seats = [];
   for (const row of rows) {
     for (let i = 0; i < row.n; i++) {
-      const t = (i + 0.5) / row.n; // 0 (left) -> 1 (right)
-      const angle = Math.PI * (1 - t); // PI -> 0
-      seats.push({ t, angle, r: row.r });
+      const t = (i + 0.5) / row.n;
+      const angle = Math.PI * (1 - t);
+      seats.push({ angle, r: row.r });
     }
   }
-  // Sort left to right by angle descending (from PI to 0)
   seats.sort((a, b) => b.angle - a.angle);
-  const cx = 105, cy = 96;
+  const cx = 76, cy = 71;
   const dots = seats.map((s, idx) => {
     let color = '#3B6E3C'; // Vox 52
     if (idx < 115) color = '#B81D24'; // PSOE 115
@@ -245,51 +68,46 @@ function buildHemicycleSvg() {
     else if (idx < 298) color = '#1D568C'; // PP 133
     const x = cx + s.r * Math.cos(s.angle);
     const y = cy - s.r * Math.sin(s.angle);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="${color}"/>`;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.55" fill="${color}"/>`;
   }).join('');
-  // 176 majority radial line (almost vertical, slightly right of center: 176/350 = 50.3%)
   const majAngle = Math.PI * (1 - 176 / 350);
-  const mx1 = cx + 22 * Math.cos(majAngle);
-  const my1 = cy - 22 * Math.sin(majAngle);
-  const mx2 = cx + 92 * Math.cos(majAngle);
-  const my2 = cy - 92 * Math.sin(majAngle);
+  const mx1 = cx + 16 * Math.cos(majAngle);
+  const my1 = cy - 16 * Math.sin(majAngle);
+  const mx2 = cx + 61 * Math.cos(majAngle);
+  const my2 = cy - 61 * Math.sin(majAngle);
 
-  return `
-  <svg viewBox="0 0 345 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="345" height="104" fill="#F3ECE0" rx="3"/>
+  return `<svg viewBox="0 0 306 74" width="100%" height="74" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="306" height="74" fill="#F3ECE0" rx="2.5"/>
     ${dots}
-    <line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="#111318" stroke-width="1.2" stroke-dasharray="2.5,2"/>
-    <text x="${(mx2 + 4).toFixed(1)}" y="11" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#111318">176 MAJ</text>
-    <text x="105" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#111318">185</text>
-    <text x="105" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#1D568C">RIGHT BLOC / 350</text>
-    <!-- Legend table on right -->
-    <g transform="translate(208, 12)">
-      <text x="0" y="6" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#5A554C" letter-spacing="0.5">CONGRESS SEATS (PROVISIONAL)</text>
-      <rect x="0" y="14" width="8" height="8" rx="1.5" fill="#1D568C"/>
-      <text x="12" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#111318">PP (Feijóo)</text>
-      <text x="128" y="21" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#1D568C">133</text>
+    <line x1="${mx1.toFixed(1)}" y1="${my1.toFixed(1)}" x2="${mx2.toFixed(1)}" y2="${my2.toFixed(1)}" stroke="#111318" stroke-width="1.1" stroke-dasharray="2,1.8"/>
+    <text x="${(mx2 + 4).toFixed(1)}" y="9.5" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#111318">176 MAJ</text>
+    <text x="76" y="65" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="800" fill="#111318">185</text>
+    <text x="76" y="71.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1D568C">RIGHT BLOC</text>
+    <g transform="translate(154, 10)">
+      <rect x="0" y="0" width="7" height="7" rx="1" fill="#1D568C"/>
+      <text x="10" y="6.5" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">PP (Feijóo)</text>
+      <text x="142" y="6.5" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#1D568C">133</text>
 
-      <rect x="0" y="30" width="8" height="8" rx="1.5" fill="#B81D24"/>
-      <text x="12" y="37" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#111318">PSOE (Sánchez)</text>
-      <text x="128" y="37" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#B81D24">115</text>
+      <rect x="0" y="13" width="7" height="7" rx="1" fill="#B81D24"/>
+      <text x="10" y="19.5" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">PSOE (Sánchez)</text>
+      <text x="142" y="19.5" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#B81D24">115</text>
 
-      <rect x="0" y="46" width="8" height="8" rx="1.5" fill="#3B6E3C"/>
-      <text x="12" y="53" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#111318">Vox</text>
-      <text x="128" y="53" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#3B6E3C">52</text>
+      <rect x="0" y="26" width="7" height="7" rx="1" fill="#3B6E3C"/>
+      <text x="10" y="32.5" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">Vox</text>
+      <text x="142" y="32.5" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#3B6E3C">52</text>
 
-      <rect x="0" y="62" width="8" height="8" rx="1.5" fill="#9A948A"/>
-      <text x="12" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#111318">Regional / Others</text>
-      <text x="128" y="69" text-anchor="end" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#5A554C">50</text>
+      <rect x="0" y="39" width="7" height="7" rx="1" fill="#9A948A"/>
+      <text x="10" y="45.5" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">Regional / Others</text>
+      <text x="142" y="45.5" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#5A554C">50</text>
 
-      <line x1="0" y1="76" x2="128" y2="76" stroke="#D5CCB9" stroke-width="1"/>
-      <text x="0" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#162A3E">TURNOUT ~73–79% · PP+VOX = 185</text>
+      <line x1="0" y1="50" x2="142" y2="50" stroke="#D5CCB9" stroke-width="0.9"/>
+      <text x="0" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#162A3E">350 SEATS · ~73–79% TURNOUT</text>
     </g>
   </svg>`;
 }
 
-function buildHormuzSvg() {
-  // Strait of Hormuz geographic inset: lon 54.5..58.0, lat 25.3..27.3 -> 295 x 104
-  const p = (lon, lat) => [((lon - 54.5) / 3.5) * 295, ((27.3 - lat) / 2.0) * 104];
+function buildHormuzHeroSvg() {
+  const p = (lon, lat) => [((lon - 54.5) / 3.5) * 306, ((27.3 - lat) / 2.0) * 74];
   const iran = [[54.5,27.3],[58.0,27.3],[58.0,25.5],[57.2,25.6],[57.0,26.1],[57.1,26.6],[56.7,27.0],[56.3,27.1],[55.6,26.9],[54.8,26.5],[54.5,26.7]];
   const musandam = [[56.1,25.3],[56.5,25.3],[56.5,26.2],[56.3,26.4],[56.1,26.2],[56.0,25.8]];
   const qeshm = [[55.3,26.6],[56.2,26.9],[56.1,27.0],[55.2,26.7]];
@@ -297,211 +115,198 @@ function buildHormuzSvg() {
     const [x, y] = p(lo, la);
     return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ') + ' Z';
-  const [kx, ky] = p(56.25, 26.2); // Khasab / mine zone
-  const [ux, uy] = p(56.45, 26.38); // Umm Al-Ghanam
-  const [sx, sy] = p(57.08, 26.52); // Sirik
-  const [l1x, l1y] = p(55.0, 26.1);
-  const [l2x, l2y] = p(56.45, 26.55);
-  const [l3x, l3y] = p(57.5, 25.9);
+  const [kx, ky] = p(56.25, 26.2);
+  const [ux, uy] = p(56.45, 26.38);
+  const [sx, sy] = p(57.08, 26.52);
 
-  return `
-  <svg viewBox="0 0 295 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="295" height="104" fill="#DCE7EE" rx="3"/>
-    <path d="${toD(iran)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="1"/>
-    <path d="${toD(musandam)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="1"/>
-    <path d="${toD(qeshm)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.9"/>
-    <!-- Shipping lane arrow -->
-    <path d="M${l1x.toFixed(1)},${l1y.toFixed(1)} Q${l2x.toFixed(1)},${l2y.toFixed(1)} ${l3x.toFixed(1)},${l3y.toFixed(1)}" fill="none" stroke="#162A3E" stroke-width="1.3" stroke-dasharray="3,2.5"/>
-    <!-- Mine blast markers (Iranian claims) -->
-    <polygon points="${kx},${ky-6} ${kx+5},${ky+4} ${kx-5},${ky+4}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.8"/>
-    <polygon points="${ux},${uy-6} ${ux+5},${uy+4} ${ux-5},${uy+4}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.8"/>
-    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4" fill="#162A3E" stroke="#FAF6EE" stroke-width="0.8"/>
-    <text x="20" y="20" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#4A453D" letter-spacing="1.2">IRAN</text>
-    <text x="128" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#4A453D" letter-spacing="0.8">OMAN</text>
-    <!-- Crisp backed callouts so labels never collide with coastlines -->
-    <rect x="204" y="18" width="84" height="12" rx="2" fill="#FAF6EE" fill-opacity="0.92" stroke="#162A3E" stroke-width="0.6"/>
-    <text x="246" y="26.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#162A3E">13 Sirik boat claim</text>
-    <line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="232" y2="30" stroke="#162A3E" stroke-width="0.7"/>
-    <rect x="64" y="45" width="94" height="12" rx="2" fill="#FAF6EE" fill-opacity="0.92" stroke="#B81D24" stroke-width="0.6"/>
-    <text x="111" y="53.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#B81D24">12 3 tanker mine claims</text>
-    <line x1="${kx.toFixed(1)}" y1="${ky.toFixed(1)}" x2="148" y2="57" stroke="#B81D24" stroke-width="0.7"/>
-    <rect x="6" y="76" width="106" height="22" rx="2" fill="#162A3E"/>
-    <text x="12" y="86" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#E6B85C">BRENT CRUDE</text>
-    <text x="12" y="95" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#FAF6EE">$95.44/bbl (-20% Nov)</text>
+  return `<svg viewBox="0 0 306 74" width="100%" height="74" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="306" height="74" fill="#DCE7EE" rx="2.5"/>
+    <path d="${toD(iran)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.9"/>
+    <path d="${toD(musandam)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.9"/>
+    <path d="${toD(qeshm)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.8"/>
+    <path d="M22,48 Q165,24 270,56" fill="none" stroke="#162A3E" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <polygon points="${kx},${ky-5} ${kx+4.5},${ky+3.5} ${kx-4.5},${ky+3.5}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.7"/>
+    <polygon points="${ux},${uy-5} ${ux+4.5},${uy+3.5} ${ux-4.5},${uy+3.5}" fill="#B81D24" stroke="#FAF6EE" stroke-width="0.7"/>
+    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.5" fill="#162A3E" stroke="#FAF6EE" stroke-width="0.7"/>
+    <text x="14" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#4A453D" letter-spacing="1">IRAN</text>
+    <text x="132" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="800" fill="#4A453D">OMAN</text>
+    <rect x="52" y="28" width="96" height="11" rx="1.5" fill="#FAF6EE" fill-opacity="0.93" stroke="#B81D24" stroke-width="0.6"/>
+    <text x="100" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" font-weight="700" fill="#B81D24">3 TANKER MINE CLAIMS</text>
+    <rect x="208" y="11" width="88" height="11" rx="1.5" fill="#FAF6EE" fill-opacity="0.93" stroke="#162A3E" stroke-width="0.6"/>
+    <text x="252" y="19" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.5" font-weight="700" fill="#162A3E">SIRIK BOAT CLAIM</text>
+    <rect x="6" y="51" width="102" height="18" rx="2" fill="#162A3E"/>
+    <text x="11" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="6" font-weight="700" fill="#E6B85C">BRENT CRUDE</text>
+    <text x="11" y="67" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#FAF6EE">$95.44 (-20% NOV)</text>
   </svg>`;
 }
 
-function buildLead3Svg() {
-  return `
-  <svg viewBox="0 0 295 104" width="100%" height="104" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="295" height="104" fill="#F3ECE0" rx="3"/>
-    <!-- Swiss Referendum bar -->
-    <text x="8" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">02 SWISS ARMS-EXPORT VOTE (FINAL · ~48% TURNOUT)</text>
-    <rect x="8" y="18" width="151.5" height="16" fill="#162A3E"/>
-    <rect x="159.5" y="18" width="127.5" height="16" fill="#B81D24"/>
-    <text x="13" y="29" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#FAF6EE">YES 54.3%</text>
-    <text x="282" y="29" text-anchor="end" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#FAF6EE">NO 45.7%</text>
+function buildSwissHeroSvg() {
+  return `<svg viewBox="0 0 306 74" width="100%" height="74" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="306" height="74" fill="#F3ECE0" rx="2.5"/>
+    <!-- Swiss flag icon + bar -->
+    <rect x="8" y="8" width="14" height="14" rx="1.5" fill="#B81D24"/>
+    <rect x="13.5" y="10.5" width="3" height="9" fill="#FAF6EE"/>
+    <rect x="10.5" y="13.5" width="9" height="3" fill="#FAF6EE"/>
+    <text x="27" y="14" font-family="Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#111318">SWISS WAR MATERIEL ACT REFERENDUM</text>
+    <text x="27" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="6.6" fill="#5A554C">Final ballot · ~48% turnout · 36 partner countries</text>
 
-    <!-- Ukraine Drone Bar -->
-    <text x="8" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#111318">06 UKRAINE OVERNIGHT DRONES (101 / 140 DOWNED)</text>
-    <rect x="8" y="54" width="279" height="12" fill="#DDD3C2"/>
-    <rect x="8" y="54" width="201" height="12" fill="#1D6B63"/>
-    <text x="13" y="63" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#FAF6EE">72.1% INTERCEPTED</text>
-    <text x="283" y="63" text-anchor="end" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#5A554C">3,500+ WEEKLY</text>
+    <rect x="8" y="26" width="157.5" height="15" fill="#162A3E"/>
+    <rect x="165.5" y="26" width="132.5" height="15" fill="#B81D24"/>
+    <text x="13" y="36.5" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#FAF6EE">YES 54.3%</text>
+    <text x="293" y="36.5" text-anchor="end" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#FAF6EE">NO 45.7%</text>
 
-    <!-- Bottom two comparison callout pills -->
-    <rect x="8" y="74" width="136" height="24" rx="2" fill="#FAF6EE" stroke="#D5CCB9"/>
-    <text x="14" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#9B5A12">23 US RETURN STORM</text>
-    <text x="14" y="94" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#111318">63M+ alerts · 3M+ TSA</text>
-
-    <rect x="151" y="74" width="136" height="24" rx="2" fill="#FAF6EE" stroke="#D5CCB9"/>
-    <text x="157" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="7" font-weight="700" fill="#B81D24">30 BITCOIN / ETF SLUMP</text>
-    <text x="157" y="94" font-family="Consolas, monospace" font-size="8.5" font-weight="700" fill="#111318">~$60K · -$5.5B Nov ETF</text>
+    <!-- Bottom Taipei/Beijing reaction bar -->
+    <rect x="8" y="47" width="290" height="21" rx="2" fill="#FAF6EE" stroke="#D5CCB9" stroke-width="0.8"/>
+    <text x="14" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#162A3E">TAIWAN / BEIJING POST-VOTE EXCHANGE (02:02Z)</text>
+    <text x="14" y="64.5" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" fill="#36322C">Taipei urges respect for democracy · Beijing insists on reunification</text>
   </svg>`;
 }
 
-function buildWorldMapSvg() {
-  const lands = LAND_POLYGONS.map((pts) =>
-    `<path d="${polyPath(pts, projWorld)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.7" stroke-linejoin="round"/>`
-  ).join('');
+// 11 distinct miniature SVG editorial banners (220x28) for Medium Cards #4-#14
+const MINI_SVGS = {
+  4: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#F3ECE0" rx="2"/><rect x="6" y="6" width="138" height="14" fill="#DDD3C2"/><rect x="6" y="6" width="99.5" height="14" fill="#B81D24"/><text x="11" y="15.5" font-family="Consolas,monospace" font-size="7.5" font-weight="700" fill="#FAF6EE">101 / 140 DOWNED (72%)</text><text x="150" y="15.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">3,500+ / WK</text></svg>`,
+  5: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#DCE7EE" rx="2"/><path d="M0,18 Q55,14 110,18 T220,18 L220,26 L0,26 Z" fill="#162A3E" opacity="0.2"/><polygon points="20,22 26,8 32,22" fill="#B81D24"/><rect x="44" y="9" width="14" height="12" fill="#FAF6EE" stroke="#B81D24" stroke-width="1"/><rect x="49.5" y="11" width="3" height="8" fill="#B81D24"/><rect x="47" y="13.5" width="8" height="3" fill="#B81D24"/><text x="68" y="16" font-family="Segoe UI,sans-serif" font-size="7.5" font-weight="700" fill="#162A3E">RAS ISA STRIKES · JABALIYA</text></svg>`,
+  6: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#F3ECE0" rx="2"/><rect x="10" y="6" width="24" height="14" rx="2" fill="#162A3E"/><text x="22" y="15.5" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="700" fill="#FAF6EE">BIBI</text><path d="M40,10 L56,10 M53,7 L57,10 L53,13 M56,16 L40,16 M43,13 L39,16 L43,19" stroke="#B81D24" stroke-width="1.2" fill="none"/><rect x="62" y="6" width="32" height="14" rx="2" fill="#1D568C"/><text x="78" y="15.5" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="6.8" font-weight="700" fill="#FAF6EE">EISENKOT</text><text x="102" y="15.5" font-family="Segoe UI,sans-serif" font-size="7.2" font-weight="700" fill="#111318">ROTATING PM TALKS</text></svg>`,
+  7: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#EAE5DB" rx="2"/><path d="M12,18 Q22,5 34,13 Q44,6 54,18 Z" fill="#162A3E"/><path d="M18,20 L15,24 M27,20 L24,24 M36,20 L33,24" stroke="#1D568C" stroke-width="1.2"/><text x="64" y="12" font-family="Consolas,monospace" font-size="8" font-weight="700" fill="#B81D24">63M+ ALERTS</text><text x="64" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">3M+ SUN TSA · 17.6M WK</text></svg>`,
+  8: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#162A3E" rx="2"/><polygon points="20,4 24,14 16,14" fill="#E6B85C"/><rect x="18" y="14" width="4" height="7" fill="#FAF6EE"/><text x="32" y="11.5" font-family="Consolas,monospace" font-size="7" font-weight="700" fill="#E6B85C">15:47Z CRS-25 ISS</text><text x="32" y="21" font-family="Consolas,monospace" font-size="7" font-weight="700" fill="#49B6A8">21:21Z SHENZHOU-23</text><circle cx="198" cy="13" r="6" fill="none" stroke="#49B6A8" stroke-width="1.2"/><circle cx="198" cy="13" r="2" fill="#E6B85C"/></svg>`,
+  9: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#F3ECE0" rx="2"/><polyline points="8,18 22,12 34,15 48,7 60,11" fill="none" stroke="#9B5A12" stroke-width="1.5"/><text x="68" y="12" font-family="Consolas,monospace" font-size="7.5" font-weight="700" fill="#9B5A12">BRENT $95.44</text><text x="68" y="21.5" font-family="Consolas,monospace" font-size="7" font-weight="700" fill="#B81D24">BTC ~$60K · -$5.5B ETF</text></svg>`,
+  10: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#F3ECE0" rx="2"/><polygon points="10,21 20,8 30,21" fill="#9B5A12"/><polygon points="26,21 36,10 46,21" fill="#B81D24"/><text x="54" y="12" font-family="Consolas,monospace" font-size="7.5" font-weight="700" fill="#B81D24">14 KILLED · W. KORDOFAN</text><text x="54" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">380K+ DISPLACED (IOM)</text></svg>`,
+  11: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#DCE7EE" rx="2"/><rect x="10" y="7" width="18" height="13" fill="#162A3E" rx="1"/><rect x="14" y="9" width="10" height="2" fill="#FAF6EE"/><path d="M34,20 Q42,15 50,20 T66,20" fill="none" stroke="#1D568C" stroke-width="1.4"/><text x="72" y="12" font-family="Consolas,monospace" font-size="7.3" font-weight="700" fill="#162A3E">13.8M VOTERS · >80%</text><text x="72" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#1D568C">5,749 LOCAL POSTS</text></svg>`,
+  12: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#F3ECE0" rx="2"/><rect x="10" y="7" width="12" height="14" fill="#5A554C"/><rect x="25" y="11" width="12" height="10" fill="#B81D24"/><line x1="6" y1="21" x2="42" y2="21" stroke="#111318" stroke-width="1.2"/><text x="50" y="12" font-family="Segoe UI,sans-serif" font-size="7.2" font-weight="800" fill="#B81D24">BD: 2 DEAD IN LOCKDOWN</text><text x="50" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">KARACHI COLLAPSE: 16</text></svg>`,
+  13: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#E8EFEA" rx="2"/><line x1="14" y1="6" x2="14" y2="21" stroke="#1D6B63" stroke-width="1.5"/><line x1="19" y1="6" x2="19" y2="21" stroke="#1D6B63" stroke-width="1.5"/><line x1="24" y1="6" x2="24" y2="21" stroke="#1D6B63" stroke-width="1.5"/><line x1="13" y1="6" x2="25" y2="6" stroke="#111318" stroke-width="1.2"/><text x="34" y="12" font-family="Segoe UI,sans-serif" font-size="7.2" font-weight="800" fill="#1D6B63">ENG CLINCH SCG T20 (181-174)</text><text x="34" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">QLD CRASH 4 · WA PRISON</text></svg>`,
+  14: `<svg viewBox="0 0 220 26" width="100%" height="26"><rect width="220" height="26" fill="#EDE9F5" rx="2"/><rect x="10" y="6" width="5" height="5" fill="#111318"/><rect x="15" y="6" width="5" height="5" fill="#FAF6EE"/><rect x="20" y="6" width="5" height="5" fill="#111318"/><rect x="10" y="11" width="5" height="5" fill="#FAF6EE"/><rect x="15" y="11" width="5" height="5" fill="#111318"/><rect x="20" y="11" width="5" height="5" fill="#FAF6EE"/><circle cx="38" cy="13" r="6" fill="none" stroke="#4B367C" stroke-width="1.4"/><text x="50" y="12" font-family="Segoe UI,sans-serif" font-size="7.2" font-weight="800" fill="#4B367C">F1 QATAR: ANTONELLI</text><text x="50" y="21.5" font-family="Segoe UI,sans-serif" font-size="7" font-weight="700" fill="#111318">ARS 2–2 MCI · MIN 28–14 ATL</text></svg>`,
+};
 
-  // Graticule lines
-  const graticule = [
-    [-170, 60, 180, 60], [-170, 30, 180, 30], [-170, 0, 180, 0], [-170, -30, 180, -30],
-    [-120, -56, -120, 74], [-60, -56, -60, 74], [0, -56, 0, 74], [60, -56, 60, 74], [120, -56, 120, 74],
-  ].map(([x1, y1, x2, y2]) => {
-    const [px1, py1] = projWorld(x1, y1);
-    const [px2, py2] = projWorld(x2, y2);
-    return `<line x1="${px1.toFixed(1)}" y1="${py1.toFixed(1)}" x2="${px2.toFixed(1)}" y2="${py2.toFixed(1)}" stroke="#DFD7C8" stroke-width="0.5"/>`;
-  }).join('');
+const MEDIUM_CARDS = [
+  { id: 4, tag: 'UKRAINE · AIR WAR', badge: 'REPORTED', bcol: '#9B5A12',
+    h: 'Ukraine Downs 101 of 140 Drones; Cities Hit',
+    p: 'Overnight swarm targets Odesa and regions; Zelenskyy tallies 3,500+ Russian air weapons in a week.',
+    src: 'AP · UKRAINE AF' },
+  { id: 5, tag: 'YEMEN · GAZA', badge: 'REPORTED', bcol: '#9B5A12',
+    h: 'Saudi Coalition Strikes Ras Isa; Gaza Struck',
+    p: 'Coalition warns civilians and hits Houthi port as Houthis threaten Jeddah; Jabaliya strike kills 1.',
+    src: 'AP · AL JAZEERA' },
+  { id: 6, tag: 'ISRAEL · POLITICS', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'Netanyahu & Eisenkot Meet on Unity Cabinet',
+    p: 'Leaders hold rotating-premiership talks at Tel Aviv Kirya HQ; joint statement notes key gaps remain.',
+    src: 'AP · MEE · REUTERS' },
+  { id: 7, tag: 'UNITED STATES · WEATHER', badge: 'OFFICIAL', bcol: '#162A3E',
+    h: '63M+ Under Storm Alerts on Return Travel Peak',
+    p: 'High winds, snow and rain snarl highways as TSA expects 3M+ Sunday flyers (17.6M holiday stretch).',
+    src: 'NWS · TSA · CBS' },
+  { id: 8, tag: 'SPACE · ORBITAL', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'Falcon 9 Launches Cygnus; Shenzhou-23 Lands',
+    p: 'SpaceX lifts 11,000 lb ISS cargo at 15:47Z; China capsule lands 21:21Z with Pakistan’s first astronaut.',
+    src: 'NASA · SPACEX · CNSA' },
+  { id: 9, tag: 'OPEC+ · MARKETS', badge: 'OFFICIAL', bcol: '#162A3E',
+    h: 'OPEC+ Delays 2027 Quotas; BTC Near $60K',
+    p: 'Ministers defer baseline talks to June 2027; Brent holds $95.44/bbl while Nov ETF exits hit $5.5B.',
+    src: 'OPEC · REUTERS · WAPO' },
+  { id: 10, tag: 'SUDAN · CONFLICT', badge: 'REPORTED', bcol: '#9B5A12',
+    h: '14 Civilians Killed in West Kordofan Strikes',
+    p: 'Monitors blame army drones for car & market hits (SAF denies); IOM counts 380K+ Kordofan displaced.',
+    src: 'IOM · SUDAN TRIBUNE' },
+  { id: 11, tag: 'ECUADOR · ELECTION', badge: 'OFFICIAL', bcol: '#162A3E',
+    h: '13.8M Vote in Local Polls Amid El Niño Floods',
+    p: 'Voters pick 5,749 officials with >80% prelim turnout despite landslides, closed roads and barred RC.',
+    src: 'CNE · EL UNIVERSO' },
+  { id: 12, tag: 'SOUTH ASIA · CRISIS', badge: 'REPORTED', bcol: '#9B5A12',
+    h: 'Bangladesh Clashes Kill 2; Karachi Toll 16',
+    p: 'BNP–Awami League street fights erupt during 48h lockdown; 8 more bodies pulled from Karachi rubble.',
+    src: 'AP · BBC' },
+  { id: 13, tag: 'OCEANIA · SPORT & NEWS', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'England Clinch Sydney T20; 4 Die in QLD Crash',
+    p: 'England win 181/7–174/7 at SCG; WA plans quarantine-to-prison conversion; QLD crash report at 02:28Z.',
+    src: 'ABC AU · CRICKET AU' },
+  { id: 14, tag: 'GLOBAL SPORT · SUNDAY', badge: 'CONFIRMED', bcol: '#1D6B63',
+    h: 'Antonelli Wins F1 Qatar; Arsenal 2–2 Man City',
+    p: 'Mercedes 1–2 by 31s at Lusail (16:00Z); Timber 83\' equalizes in London; Vikings beat Falcons 28–14.',
+    src: 'FIA · BBC · NFL' },
+];
 
-  // Dashed zoom frame on world map (lon -12..62, lat 10..57)
-  const [zx1, zy1] = projWorld(-12, 57);
-  const [zx2, zy2] = projWorld(62, 10);
+const ALSO_COLS = [
+  [
+    { id: 15, lead: 'Zaporizhzhia', text: 'guided bomb kills mother; 14-yr-old girl rescued alive', src: 'AP' },
+    { id: 16, lead: 'Odesa & Kharkiv', text: 'strikes kill 1 in Odesa, injure 12+ incl. kids in Kharkiv', src: 'AP/KI' },
+    { id: 17, lead: 'Belgorod', badge: 'CLAIM', text: 'officials say 1 dead, 6 hurt; Moscow claims 1,017 drones stopped', src: 'AP/MoD' },
+    { id: 18, lead: 'Zelenskyy Talks', text: 'open to front-line ceasefire without ceding legal claims', src: 'AJ' },
+    { id: 19, lead: 'Kremlin', text: 'Peskov accuses European states of obstructing direct peace talks', src: 'Reuters' },
+    { id: 20, lead: 'Vatican', text: 'Pope Leo XIV leads 1st Advent Sunday Angelus & Acilia Mass', src: 'Vatican' },
+    { id: 21, lead: 'Crete Migrants', text: 'Greek rescues pass 1,000+; Gavdos boat wreck kills several', src: 'AJ/Reuters' },
+    { id: 22, lead: 'El Hierro', text: 'Spain brings ashore 131+ migrants from two Canary boats', src: 'Cadena SER' },
+    { id: 23, lead: 'IEA Energy', text: 'Birol warns harsh winter could spike EU power prices (BBC)', src: 'Alliance' },
+    { id: 24, lead: 'Sirik Boat', badge: 'CLAIM', text: 'Iran alleges US drone hit fishing boat with 3 aboard', src: 'AJ' },
+    { id: 25, lead: 'Pakistan–Saudi', text: 'Islamabad deploys defensive troops; coalition offers UN roadmap', src: 'AP/Reuters' },
+  ],
+  [
+    { id: 26, lead: 'Myanmar Toll', badge: '1ST RPT', text: 'Sunday AP tally puts Rakhine/Kayah airstrike dead at 70+', src: 'AP' },
+    { id: 27, lead: 'Bay of Bengal', text: 'Bangladesh rescues 300+ incl. Rohingya from distressed boat', src: 'The Star' },
+    { id: 28, lead: 'India Parliament', text: 'opposition rallies ahead of 543→850 Lok Sabha bill debate', src: 'The Hindu' },
+    { id: 29, lead: 'South Korea', text: 'Pres. Lee calls China–North Korea summit desirable yet uncertain', src: 'Reuters' },
+    { id: 30, lead: 'Samsung Robot', badge: '1ST RPT', text: 'Jan CES public debut set for first humanoid robot', src: 'Reuters' },
+    { id: 31, lead: 'Japan Hibakusha', text: 'three A-bomb survivors depart for UN nuclear ban review', src: 'Nippon' },
+    { id: 32, lead: 'Japan Cup', text: 'Ombudsman wins Tokyo race at 06:40Z (15:40 JST)', src: 'JRA' },
+    { id: 33, lead: 'Nigeria', text: 'unions threaten strike over ₦70K pay; Lassa deaths reach 278', src: 'Guardian NG' },
+    { id: 34, lead: 'South Africa', text: 'thousands pray at FNB Stadium; rand nears 25-yr Nov low', src: 'SABC' },
+    { id: 35, lead: 'Eastern DRC', text: 'conflict forces medics out as Ebola cases pass 12,000', src: 'Local' },
+    { id: 36, lead: 'Libya–Turkey', text: 'Haftar meets Erdoğan in Ankara on reunification push', src: 'Anadolu' },
+  ],
+  [
+    { id: 37, lead: 'US Tariffs', text: 'USTR targets 14 trading partners incl. up to 20% China duties', src: 'KPMG' },
+    { id: 38, lead: 'Toronto Police', text: 'shut down downtown event linked to banned Masar Badil', src: 'CP24' },
+    { id: 39, lead: 'Mexico City', text: 'UN rapporteur Albanese arrives after Costa Rica entry block', src: 'The Hindu' },
+    { id: 40, lead: 'Brazil Fiscal', text: 'Congress advances fiscal bills as Lula meets indigenous chiefs', src: 'LatinNews' },
+    { id: 41, lead: 'Gold & Fed', text: 'gold rebounds +4% from 52-week lows ahead of Fed meeting', src: 'Invezz' },
+    { id: 42, lead: 'Climate & Kīlauea', text: '20-storm Pacific hurricane wrap; polar vortex & volcano inflate', src: 'NOAA/USGS' },
+    { id: 43, lead: 'Premier League', text: 'Everton 1–1 Liverpool derby; Spurs & Newcastle win Sunday', src: 'BBC' },
+    { id: 44, lead: 'NFL Week 12', text: 'Giants rally past Colts; Jaguars & Bengals win in rain', src: 'NFL' },
+    { id: 45, lead: 'NZ vs India Test', text: 'New Zealand lead India by 243 runs at Sunday stumps', src: 'Reuters' },
+    { id: 46, lead: 'Golf & Music', badge: '1ST RPT', text: 'Dellingshausen wins Aus PGA; AP reports Mike Love died Sat', src: 'AP/Reuters' },
+  ],
+];
 
-  // World pins: zoom pins get small dots inside main map; non-zoom pins get full numbered circles
-  const worldDots = STORIES.map((s) => {
-    const [cx, cy] = projWorld(s.lon, s.lat);
-    const col = catColor(s.cat);
-    if (s.zoom) {
-      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.2" fill="${col}" stroke="#FAF6EE" stroke-width="0.6"/>`;
-    }
-    const [dx, dy] = WORLD_OFFSETS[s.id] || [0, 0];
-    const lx = cx + dx;
-    const ly = cy + dy;
-    const line = (dx !== 0 || dy !== 0)
-      ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#3B3832" stroke-width="0.65"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.8" fill="${col}"/>`
-      : '';
-    return `${line}<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="6.2" fill="${col}" stroke="#FAF6EE" stroke-width="0.8"/><text x="${lx.toFixed(1)}" y="${(ly + 2.4).toFixed(1)}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#FAF6EE">${s.id}</text>`;
-  }).join('');
-
-  // Zoom inset (Europe + Middle East) clipped to ZOOM_BOX
-  const zoomLands = LAND_POLYGONS.map((pts) =>
-    `<path d="${polyPath(pts, projZoom)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.7" stroke-linejoin="round"/>`
-  ).join('');
-
-  const zoomPins = STORIES.filter((s) => s.zoom).map((s) => {
-    const [cx, cy] = projZoom(s.lon, s.lat);
-    const col = catColor(s.cat);
-    const [dx, dy] = ZOOM_OFFSETS[s.id] || [0, 0];
-    const lx = Math.max(ZOOM_BOX.x + 8, Math.min(ZOOM_BOX.x + ZOOM_BOX.w - 8, cx + dx));
-    const ly = Math.max(ZOOM_BOX.y + 8, Math.min(ZOOM_BOX.y + ZOOM_BOX.h - 8, cy + dy));
-    const line = (dx !== 0 || dy !== 0)
-      ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#3B3832" stroke-width="0.65"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.7" fill="${col}"/>`
-      : '';
-    return `${line}<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5.5" fill="${col}" stroke="#FAF6EE" stroke-width="0.7"/><text x="${lx.toFixed(1)}" y="${(ly + 2.2).toFixed(1)}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="700" fill="#FAF6EE">${s.id}</text>`;
-  }).join('');
-
-  return `
-  <svg viewBox="0 0 680 192" width="100%" height="192" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <clipPath id="zoomClip">
-        <rect x="${ZOOM_BOX.x}" y="${ZOOM_BOX.y}" width="${ZOOM_BOX.w}" height="${ZOOM_BOX.h}" rx="2"/>
-      </clipPath>
-    </defs>
-    <rect x="0" y="0" width="680" height="192" fill="#F3ECE0" rx="2"/>
-    ${graticule}
-    ${lands}
-    <!-- Dashed box showing zoom area -->
-    <rect x="${zx1.toFixed(1)}" y="${zy1.toFixed(1)}" width="${(zx2 - zx1).toFixed(1)}" height="${(zy2 - zy1).toFixed(1)}" fill="none" stroke="#162A3E" stroke-width="0.9" stroke-dasharray="2.5,2"/>
-    <line x1="${zx1.toFixed(1)}" y1="${zy2.toFixed(1)}" x2="${ZOOM_BOX.x + ZOOM_BOX.w}" y2="${ZOOM_BOX.y + 16}" stroke="#162A3E" stroke-width="0.7" stroke-dasharray="2,2" opacity="0.6"/>
-    ${worldDots}
-    <!-- Zoom Inset Box in empty South Pacific -->
-    <rect x="${ZOOM_BOX.x}" y="${ZOOM_BOX.y - 11}" width="118" height="11" fill="#162A3E" rx="1.5"/>
-    <text x="${ZOOM_BOX.x + 5}" y="${ZOOM_BOX.y - 3}" font-family="Segoe UI, Arial, sans-serif" font-size="6.6" font-weight="700" fill="#FAF6EE" letter-spacing="0.5">EUROPE &amp; MIDEAST ZOOM</text>
-    <rect x="${ZOOM_BOX.x}" y="${ZOOM_BOX.y}" width="${ZOOM_BOX.w}" height="${ZOOM_BOX.h}" fill="#EAE3D3" stroke="#162A3E" stroke-width="1" rx="2"/>
-    <g clip-path="url(#zoomClip)">
-      ${zoomLands}
-      ${zoomPins}
-    </g>
-  </svg>`;
-}
-
-function buildColumnsHtml() {
-  const cols = [0, 1, 2, 3].map((colIdx) => {
-    const items = STORIES.filter((s) => s.col === colIdx);
-    let lastReg = '';
-    const blocks = [];
-    for (const item of items) {
-      if (item.region !== lastReg) {
-        lastReg = item.region;
-        blocks.push(`<div class="sec-hdr"><span class="sec-bar"></span>${item.region}</div>`);
-      }
-      const badgeCol = catColor(item.cat);
-      blocks.push(`
-        <div class="brief">
-          <span class="pin" style="background:${badgeCol}">${String(item.id).padStart(2, '0')}</span>
-          <span class="brief-txt"><strong>${item.lead}</strong> ${item.text}</span>
-        </div>
-      `);
-    }
-    return `<div class="col">${blocks.join('')}</div>`;
-  });
-  return cols.join('');
-}
-
-function buildTimelineSvg() {
-  // 00:00 -> 23:59 UTC mapped across x=22..974
-  const events = [
-    { h: 2.03, t: '02:02Z', label: 'Taiwan urges Beijing respect', above: true, col: '#162A3E' },
-    { h: 4.80, t: '04:48Z', label: 'AP: Mike Love dies', above: false, col: '#4B367C' },
-    { h: 6.67, t: '06:40Z', label: 'Ombudsman wins Japan Cup', above: true, col: '#4B367C' },
-    { h: 8.87, t: '08:52Z', label: 'Hormuz mines & Gaza claims', above: false, col: '#B81D24' },
-    { h: 11.92, t: '11:55Z', label: 'Swiss 54% proj; BD clashes', above: true, col: '#162A3E' },
-    { h: 15.78, t: '15:47Z', label: 'CRS-25 Falcon 9 launch', above: false, col: '#1D6B63' },
-    { h: 16.50, t: '16:30Z', label: 'F1 Qatar & Ars 2–2 City', above: true, col: '#4B367C' },
-    { h: 19.00, t: '19:00Z', label: 'Spain polls close; OPEC+ delay', above: false, col: '#9B5A12' },
-    { h: 21.75, t: '21:45Z', label: 'Spain right 185; Sánchez concedes', above: true, col: '#B81D24' },
+function buildCompactMapSvg() {
+  const proj = (lon, lat) => [
+    4 + ((lon + 170) / 350) * 230,
+    4 + ((75 - lat) / 132) * 100,
   ];
-  const xOf = (h) => 24 + (h / 24) * 948;
-  const ticks = [0, 4, 8, 12, 16, 20, 24].map((h) => {
-    const x = xOf(h);
-    const lbl = h === 24 ? '23:59Z' : `${String(h).padStart(2, '0')}:00Z`;
-    return `<line x1="${x.toFixed(1)}" y1="33" x2="${x.toFixed(1)}" y2="41" stroke="#5A554C" stroke-width="1"/>
-            <text x="${x.toFixed(1)}" y="69" text-anchor="middle" font-family="Consolas, monospace" font-size="7.2" fill="#5A554C">${lbl}</text>`;
+  const poly = (pts) => pts.map(([lo, la], i) => {
+    const [x, y] = proj(lo, la);
+    return `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ') + ' Z';
+  const lands = LAND_POLYGONS.map((pts) =>
+    `<path d="${poly(pts)}" fill="#E5DEC9" stroke="#8C8375" stroke-width="0.55" stroke-linejoin="round"/>`
+  ).join('');
+  const pins = FEATURED_PINS.map((p) => {
+    const [cx, cy] = proj(p.lon, p.lat);
+    const lx = cx + p.dx;
+    const ly = cy + p.dy;
+    const line = (p.dx || p.dy)
+      ? `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#111318" stroke-width="0.55"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.4" fill="${p.col}"/>`
+      : '';
+    return `${line}<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5" fill="${p.col}" stroke="#FAF6EE" stroke-width="0.65"/><text x="${lx.toFixed(1)}" y="${(ly + 1.9).toFixed(1)}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="800" fill="#FAF6EE">${p.id}</text>`;
   }).join('');
 
-  const marks = events.map((e) => {
-    const x = xOf(e.h);
-    const stemY = e.above ? 23 : 51;
-    const textY = e.above ? 16 : 58;
-    const timeY = e.above ? 8 : 49;
-    const anchor = e.h > 20.5 ? 'end' : (e.h < 2.5 ? 'start' : 'middle');
-    return `
-      <line x1="${x.toFixed(1)}" y1="37" x2="${x.toFixed(1)}" y2="${stemY}" stroke="${e.col}" stroke-width="1"/>
-      <circle cx="${x.toFixed(1)}" cy="37" r="3.2" fill="${e.col}" stroke="#FAF6EE" stroke-width="0.9"/>
-      <text x="${x.toFixed(1)}" y="${timeY}" text-anchor="${anchor}" font-family="Consolas, monospace" font-size="7.2" font-weight="700" fill="${e.col}">${e.t}</text>
-      <text x="${x.toFixed(1)}" y="${textY}" text-anchor="${anchor}" font-family="Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#111318">${e.label}</text>
-    `;
-  }).join('');
-
-  return `
-  <svg viewBox="0 0 996 71" width="100%" height="71" xmlns="http://www.w3.org/2000/svg">
-    <line x1="24" y1="37" x2="972" y2="37" stroke="#B81D24" stroke-width="2"/>
-    ${ticks}
-    ${marks}
+  return `<svg viewBox="0 0 238 108" width="100%" height="108" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="238" height="108" fill="#EAE3D3" rx="2"/>
+    ${lands}
+    ${pins}
   </svg>`;
 }
+
+const REG_PILLS = [
+  ['EUROPE 9', '#1D568C'],
+  ['MIDEAST 7', '#B81D24'],
+  ['E. ASIA 5', '#162A3E'],
+  ['S./SE ASIA 4', '#9B5A12'],
+  ['AFRICA 4', '#7C3E1D'],
+  ['N. AMERICA 4', '#2E5B88'],
+  ['LAT. AM. 2', '#3B6E3C'],
+  ['OCEANIA 2', '#1D6B63'],
+  ['MARKETS 3', '#8A4F0E'],
+  ['SPACE/CLIM. 2', '#0E5A5A'],
+  ['SPORT 4', '#4B367C'],
+]; // 9+7+5+4+4+4+2+2+3+2+4 = 46!
 
 const html = `<!doctype html>
 <html>
@@ -521,384 +326,475 @@ const html = `<!doctype html>
   .page {
     width: 1024px;
     height: 1024px;
-    padding: 10px 14px 8px 14px;
+    padding: 8px 13px 6px 13px;
     display: flex;
     flex-direction: column;
     background: #FAF6EE;
   }
-  .top-meta {
+  .top-rule {
     display: flex;
     justify-content: space-between;
-    font-size: 8.5px;
-    font-weight: 700;
+    font-size: 8.2px;
+    font-weight: 800;
     letter-spacing: 0.7px;
     color: #4A453D;
-    padding-bottom: 4px;
+    padding-bottom: 3px;
     border-bottom: 2px solid #111318;
   }
   .masthead {
     text-align: center;
-    padding: 3px 0 3px 0;
-    border-bottom: 1px solid #111318;
+    padding: 2px 0 3px 0;
+    border-bottom: 1px solid #C8BFA9;
   }
   .masthead h1 {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 38px;
-    line-height: 1.02;
+    font-size: 37px;
+    line-height: 1.0;
     font-weight: 900;
-    letter-spacing: 0.5px;
     color: #111318;
+    letter-spacing: 0.3px;
   }
-  .sub-banner {
+  .deck {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 10.2px;
+    color: #B81D24;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-bottom: 1px solid #C8BFA9;
+    padding: 3px 0;
+  }
+  .kpi {
+    padding: 0 6px;
+    text-align: center;
+  }
+  .kpi + .kpi { border-left: 1px solid #D5CCB9; }
+  .kpi-v {
+    font-family: Georgia, serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #162A3E;
+    line-height: 1.05;
+  }
+  .kpi-v.red { color: #B81D24; }
+  .kpi-l {
+    font-size: 7.4px;
+    font-weight: 700;
+    color: #4A453D;
+    line-height: 1.15;
+  }
+  .pill-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 3px 0;
+  }
+  .rpill {
+    flex: 1;
+    text-align: center;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #FAF6EE;
+    padding: 2px 3px;
+    border-radius: 2px;
+  }
+  .utc-bar {
+    background: #162A3E;
+    color: #FAF6EE;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.5px 8px;
+    border-radius: 2px;
+    font-size: 7.4px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .utc-bar .utc-title {
+    font-weight: 800;
+    color: #E6B85C;
+    letter-spacing: 0.6px;
+  }
+  .utc-bar b { color: #E6B85C; font-family: Consolas, monospace; }
+
+  /* Row 1: 3 Large Illustrated Hero Cards */
+  .hero-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 6px;
+  }
+  .hero-card {
+    background: #FFFFFF;
+    border: 1px solid #D5CCB9;
+    border-top: 2.5px solid #162A3E;
+    border-radius: 2px;
+    padding: 5px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hero-card.red { border-top-color: #B81D24; }
+  .card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.8px;
+    margin-bottom: 3px;
+  }
+  .card-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7.5px;
     font-weight: 800;
-    letter-spacing: 0.8px;
-    padding: 3px 2px;
-    border-bottom: 2.5px solid #B81D24;
+    letter-spacing: 0.4px;
     color: #162A3E;
   }
-  .sub-banner .accent { color: #B81D24; }
-
-  /* Top Hero Band */
-  .hero {
-    display: grid;
-    grid-template-columns: 356px 1fr 1fr;
-    gap: 10px;
-    padding: 6px 0;
-    border-bottom: 1.5px solid #111318;
+  .num-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #B81D24;
+    color: #FAF6EE;
+    font-size: 7.6px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .hero-card {
+  .vpill {
+    font-size: 6.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 1.5px 4.5px;
+    border-radius: 2px;
+    color: #FAF6EE;
+  }
+  .hero-h {
+    font-family: Georgia, serif;
+    font-size: 12.6px;
+    line-height: 1.12;
+    font-weight: 800;
+    color: #111318;
+    margin: 4px 0 2px 0;
+  }
+  .hero-p {
+    font-size: 8.3px;
+    line-height: 1.24;
+    color: #2B2823;
+    margin-bottom: 3px;
+  }
+  .why {
+    font-size: 7.8px;
+    line-height: 1.2;
+    color: #111318;
+    background: #FAF6EE;
+    border-left: 2px solid #B81D24;
+    padding: 2px 4px;
+    margin-bottom: 3px;
+  }
+  .why b { color: #B81D24; }
+  .src {
+    font-size: 6.8px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #6B655B;
+  }
+
+  /* Rows 2-4: 11 Medium Cards + Compact Map (3x4 grid) */
+  .med-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 7px;
+    flex: 1;
+    margin-bottom: 6px;
+  }
+  .med-card {
+    background: #FFFFFF;
+    border: 1px solid #D5CCB9;
+    border-radius: 2px;
+    padding: 4px 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .hero-card + .hero-card {
-    border-left: 1px solid #D5CCB9;
-    padding-left: 10px;
-  }
-  .kicker {
-    font-size: 8px;
+  .med-h {
+    font-family: Georgia, serif;
+    font-size: 10.6px;
+    line-height: 1.13;
     font-weight: 800;
-    letter-spacing: 0.6px;
-    color: #B81D24;
-    margin-bottom: 2px;
-  }
-  .hero-h {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 14.5px;
-    line-height: 1.12;
-    font-weight: 700;
     color: #111318;
-    margin-bottom: 3px;
+    margin: 3px 0 2px 0;
   }
-  .hero-p {
-    font-size: 9px;
-    line-height: 1.25;
+  .med-p {
+    font-size: 8.1px;
+    line-height: 1.22;
     color: #36322C;
-    margin-bottom: 5px;
   }
-
-  /* Map + Numbers Band */
-  .mid-band {
-    display: grid;
-    grid-template-columns: 680px 1fr;
-    gap: 10px;
-    padding: 6px 0;
-    border-bottom: 2px solid #111318;
-  }
-  .map-box {
+  .map-card {
+    background: #F3ECE0;
+    border: 1px solid #162A3E;
+    border-radius: 2px;
+    padding: 4px 5px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
   }
-  .band-hdr {
+  .map-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.4px;
+    font-weight: 800;
+    color: #162A3E;
+    letter-spacing: 0.4px;
+  }
+  .map-sub {
+    font-size: 6.8px;
+    font-weight: 700;
+    color: #5A554C;
+    text-align: center;
+  }
+
+  /* Bottom 32 Dated Stories */
+  .also-wrap {
+    border-top: 2px solid #111318;
+    padding-top: 3px;
+  }
+  .also-hdr {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     margin-bottom: 3px;
   }
-  .band-title {
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    color: #162A3E;
-  }
-  .legend {
-    display: flex;
-    gap: 8px;
-    font-size: 7.5px;
-    font-weight: 700;
-    color: #4A453D;
-  }
-  .leg-dot {
-    display: inline-block;
-    width: 6.5px;
-    height: 6.5px;
-    border-radius: 50%;
-    margin-right: 2.5px;
-    vertical-align: middle;
-  }
-  .numbers-panel {
-    background: #162A3E;
-    color: #FAF6EE;
-    border-radius: 3px;
-    padding: 7px 9px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .num-title {
-    font-size: 8.5px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    color: #E6B85C;
-    border-bottom: 1px solid rgba(250,246,238,0.22);
-    padding-bottom: 3px;
-    margin-bottom: 4px;
-  }
-  .num-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 8px;
-    flex: 1;
-  }
-  .num-item {
-    border-left: 2px solid #B81D24;
-    padding-left: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .num-item.gold { border-left-color: #E6B85C; }
-  .num-item.teal { border-left-color: #49B6A8; }
-  .num-val {
+  .also-hdr .t {
     font-family: Georgia, serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: #FAF6EE;
-  }
-  .num-lbl {
-    font-size: 7.7px;
-    line-height: 1.2;
-    color: #D9D2C5;
-  }
-
-  /* Dispatches 4-col grid */
-  .grid-hdr {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 0 3px 0;
-    border-bottom: 1px solid #C8BFA9;
-  }
-  .grid-hdr .t1 {
-    font-family: Georgia, serif;
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     color: #111318;
+    letter-spacing: 0.3px;
   }
-  .grid-hdr .t2 {
-    font-size: 8px;
+  .also-hdr .s {
+    font-size: 7.2px;
     font-weight: 700;
-    letter-spacing: 0.5px;
     color: #5A554C;
   }
-  .cols {
+  .also-cols {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    padding: 5px 0 4px 0;
-    flex: 1;
-    border-bottom: 1.5px solid #111318;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #C8BFA9;
   }
-  .col {
+  .also-col {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 1.8px;
   }
-  .col + .col {
+  .also-col + .also-col {
     border-left: 1px solid #DCD3C1;
-    padding-left: 10px;
+    padding-left: 9px;
   }
-  .sec-hdr {
-    font-size: 8.2px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
-    color: #162A3E;
-    border-bottom: 1.5px solid #162A3E;
-    padding-bottom: 1.5px;
-    margin-bottom: 2px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  .also-item {
+    font-size: 7.55px;
+    line-height: 1.18;
+    color: #23201C;
   }
-  .sec-bar {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    background: #B81D24;
-  }
-  .brief {
-    display: flex;
-    align-items: flex-start;
-    gap: 4px;
-    font-size: 8.65px;
-    line-height: 1.22;
-    color: #201E1A;
-  }
-  .pin {
-    flex: 0 0 auto;
-    width: 15px;
-    height: 12px;
-    border-radius: 2px;
-    color: #FAF6EE;
+  .also-item .num {
     font-family: Consolas, monospace;
-    font-size: 7.4px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-  }
-  .brief-txt strong {
-    color: #111318;
     font-weight: 800;
+    color: #B81D24;
+    margin-right: 2px;
+  }
+  .also-item b { color: #111318; }
+  .mini-badge {
+    display: inline-block;
+    font-size: 6px;
+    font-weight: 800;
+    padding: 0.5px 3px;
+    border-radius: 1.5px;
+    background: #B81D24;
+    color: #FAF6EE;
+    margin: 0 2px;
+    vertical-align: 0.5px;
+  }
+  .mini-badge.rpt { background: #9B5A12; }
+  .also-src {
+    color: #6B655B;
+    font-weight: 700;
+    font-size: 6.9px;
   }
 
-  /* Timeline */
-  .timeline {
-    padding-top: 3px;
-  }
-  .tl-hdr {
+  .footer-key {
     display: flex;
     justify-content: space-between;
-    font-size: 7.8px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
+    align-items: center;
+    padding-top: 3px;
+    font-size: 6.9px;
+    font-weight: 700;
     color: #4A453D;
-    margin-bottom: 1px;
+  }
+  .key-pills { display: flex; gap: 4px; align-items: center; }
+  .kp {
+    padding: 1px 4px;
+    border-radius: 1.5px;
+    color: #FAF6EE;
+    font-size: 6.2px;
+    font-weight: 800;
   }
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="top-meta">
-    <span>GLOBAL EDITION · FULL-DAY RECORD</span>
-    <span>00:00–23:59 UTC · SUNDAY, 29 NOVEMBER 2026</span>
-    <span>44 DISPATCHES · 6 CONTINENTS</span>
+  <div class="top-rule">
+    <span>THE WORLD IN ONE DAY</span>
+    <span>46 DATED STORIES · 11 REGIONS &amp; BEATS · ALL FROM SUNDAY 29 NOVEMBER 2026 UTC</span>
   </div>
 
   <div class="masthead">
-    <h1>SUNDAY, 29 NOVEMBER 2026</h1>
+    <h1>Sunday 29 November 2026</h1>
+    <div class="deck">Spain swings right as PP &amp; Vox claim 185 seats; Iran says 3 tankers hit mines off Hormuz; Swiss ease arms exports &amp; twin orbital flights fly.</div>
   </div>
 
-  <div class="sub-banner">
-    <span>THE WORLD IN ONE DAY</span>
-    <span class="accent">44 VERIFIED STORIES · 10 REGIONS &amp; BEATS</span>
-    <span>ALL EVENTS OR FIRST REPORTS 29 NOV UTC</span>
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-v red">185 / 350</div><div class="kpi-l">Spain PP+Vox seats (176 maj)</div></div>
+    <div class="kpi"><div class="kpi-v">54.3%</div><div class="kpi-l">Swiss arms-export Yes vote</div></div>
+    <div class="kpi"><div class="kpi-v red">101 / 140</div><div class="kpi-l">Ukraine overnight drones downed</div></div>
+    <div class="kpi"><div class="kpi-v">$95.44</div><div class="kpi-l">Brent crude/bbl (OPEC+ delays)</div></div>
+    <div class="kpi"><div class="kpi-v">63M+</div><div class="kpi-l">US storm alerts · 3M+ TSA flyers</div></div>
+    <div class="kpi"><div class="kpi-v">15:47 / 21:21Z</div><div class="kpi-l">CRS-25 launch &amp; Shenzhou-23 land</div></div>
   </div>
 
-  <div class="hero">
-    <div class="hero-card">
+  <div class="pill-row">
+    ${REG_PILLS.map(([lbl, col]) => `<div class="rpill" style="background:${col}">${lbl}</div>`).join('')}
+  </div>
+
+  <div class="utc-bar">
+    <span class="utc-title">SUNDAY IN UTC</span>
+    <span><b>02:02Z</b> Taiwan urges respect</span>
+    <span><b>04:48Z</b> AP: Mike Love obit</span>
+    <span><b>06:40Z</b> Japan Cup</span>
+    <span><b>11:55Z</b> Swiss proj / BD clashes</span>
+    <span><b>15:47Z</b> CRS-25 launch</span>
+    <span><b>16:00Z</b> F1 Qatar / OPEC+</span>
+    <span><b>21:21–45Z</b> SZ-23 &amp; Sánchez concedes</span>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero-card red">
       <div>
-        <div class="kicker">01 · SPAIN SNAP ELECTION</div>
+        <div class="card-top">
+          <span class="card-tag"><span class="num-dot">1</span>SPAIN · ELECTION</span>
+          <span class="vpill" style="background:#162A3E">FINAL</span>
+        </div>
+        ${buildHemicycleSvg()}
         <div class="hero-h">Right Bloc Wins Majority; Sánchez Concedes</div>
-        <div class="hero-p">Feijóo's PP (133 seats) and far-right Vox (52) top the 176-seat threshold in Spain's 350-seat Congress; PSOE falls to 115.</div>
+        <div class="hero-p">Feijóo’s PP (133 seats) and far-right Vox (52) clear the 176-seat threshold in the 350-seat Congress; PSOE drops to 115 (~73–79% turnout).</div>
       </div>
-      ${buildHemicycleSvg()}
+      <div>
+        <div class="why"><b>WHY IT MATTERS:</b> Ends eight years of Socialist rule and opens Spain’s door to a far-right cabinet partner for the first time since 1975.</div>
+        <div class="src">EL PAÍS · GUARDIAN · REUTERS</div>
+      </div>
+    </div>
+
+    <div class="hero-card red">
+      <div>
+        <div class="card-top">
+          <span class="card-tag"><span class="num-dot">2</span>STRAIT OF HORMUZ · WAR</span>
+          <span class="vpill" style="background:#B81D24">CLAIM</span>
+        </div>
+        ${buildHormuzHeroSvg()}
+        <div class="hero-h">Iran Claims 3 Tankers Hit Sea Mines Off Hormuz</div>
+        <div class="hero-p">IRGC reports blasts near Oman including a 2M-barrel supertanker and abandoned third ship; international maritime monitors lack proof.</div>
+      </div>
+      <div>
+        <div class="why"><b>WHY IT MATTERS:</b> Sustains Gulf shipping risk premia above $95/bbl even as OPEC+ defers 2027 oil quota talks until June.</div>
+        <div class="src">IRGC · AP · REUTERS</div>
+      </div>
     </div>
 
     <div class="hero-card">
       <div>
-        <div class="kicker">12 · STRAIT OF HORMUZ CRISIS</div>
-        <div class="hero-h">Iran Claims 3 Tankers Hit Sea Mines</div>
-        <div class="hero-p">IRGC reports blasts off Oman without independent maritime proof, as OPEC+ defers 2027 oil quota changes to June.</div>
+        <div class="card-top">
+          <span class="card-tag"><span class="num-dot" style="background:#162A3E">3</span>SWISS VOTE · STRAIT</span>
+          <span class="vpill" style="background:#1D6B63">CONFIRMED</span>
+        </div>
+        ${buildSwissHeroSvg()}
+        <div class="hero-h">Swiss Ease Arms Exports; Taipei Urges Dialogue</div>
+        <div class="hero-p">Voters back looser War Materiel rules 54.3%–45.7% for 36 allies; Taipei asks Beijing to respect local voters after Nov 28 polls.</div>
       </div>
-      ${buildHormuzSvg()}
-    </div>
-
-    <div class="hero-card">
       <div>
-        <div class="kicker">02 · 06 · 23 · 30 · GLOBAL SIGNALS</div>
-        <div class="hero-h">Swiss Back Arms Export Ease; Storm &amp; BTC Slump</div>
-        <div class="hero-p">Swiss voters pass War Materiel reform 54.3%–45.7%; Ukraine downs 101/140 drones; US storms hit 63M+.</div>
-      </div>
-      ${buildLead3Svg()}
-    </div>
-  </div>
-
-  <div class="mid-band">
-    <div class="map-box">
-      <div class="band-hdr">
-        <span class="band-title">WORLD DISPATCH MAP · 44 NUMBERED LOCATIONS</span>
-        <span class="legend">
-          <span><i class="leg-dot" style="background:#B81D24"></i>CONFLICT</span>
-          <span><i class="leg-dot" style="background:#162A3E"></i>POLITICS</span>
-          <span><i class="leg-dot" style="background:#9B5A12"></i>MARKETS</span>
-          <span><i class="leg-dot" style="background:#1D6B63"></i>SCIENCE</span>
-          <span><i class="leg-dot" style="background:#4B367C"></i>SPORT</span>
-          <span><i class="leg-dot" style="background:#4A5568"></i>SOCIETY</span>
-        </span>
-      </div>
-      ${buildWorldMapSvg()}
-    </div>
-
-    <div class="numbers-panel">
-      <div class="num-title">SUNDAY BY THE NUMBERS</div>
-      <div class="num-grid">
-        <div class="num-item">
-          <div class="num-val">185 / 350</div>
-          <div class="num-lbl">Spain PP+Vox seats (176 maj); Sánchez concedes</div>
-        </div>
-        <div class="num-item gold">
-          <div class="num-val">54.3%</div>
-          <div class="num-lbl">Swiss Yes vote to ease arms exports to 36 allies</div>
-        </div>
-        <div class="num-item teal">
-          <div class="num-val">63M+</div>
-          <div class="num-lbl">US storm alerts; 3M+ Sunday TSA flyers</div>
-        </div>
-        <div class="num-item gold">
-          <div class="num-val">$95.44</div>
-          <div class="num-lbl">Brent crude/bbl (-20% Nov); OPEC+ delays quotas</div>
-        </div>
-        <div class="num-item">
-          <div class="num-val">380K+</div>
-          <div class="num-lbl">Sudan Kordofan displaced; 14 killed in drone hits</div>
-        </div>
-        <div class="num-item teal">
-          <div class="num-val">15:47Z</div>
-          <div class="num-lbl">SpaceX Falcon 9 launches Cygnus XL to ISS</div>
-        </div>
+        <div class="why"><b>WHY IT MATTERS:</b> Reintegrates Swiss defense suppliers into Western pipelines while Beijing insists reunification remains inevitable.</div>
+        <div class="src">SWI · REUTERS · AL JAZEERA</div>
       </div>
     </div>
   </div>
 
-  <div class="grid-hdr">
-    <span class="t1">THE WORLD, BRIEFED · 44 DISPATCHES</span>
-    <span class="t2">NUMBERED PINS MATCH MAP &amp; ZOOM INSET · CLAIMS &amp; PROJECTIONS ATTRIBUTED</span>
-  </div>
+  <div class="med-grid">
+    ${MEDIUM_CARDS.map((c) => `
+      <div class="med-card">
+        <div>
+          <div class="card-top">
+            <span class="card-tag"><span class="num-dot" style="background:${c.bcol}">${c.id}</span>${c.tag}</span>
+            <span class="vpill" style="background:${c.bcol}">${c.badge}</span>
+          </div>
+          ${MINI_SVGS[c.id]}
+          <div class="med-h">${c.h}</div>
+          <div class="med-p">${c.p}</div>
+        </div>
+        <div class="src">${c.src}</div>
+      </div>
+    `).join('')}
 
-  <div class="cols">
-    ${buildColumnsHtml()}
-  </div>
-
-  <div class="timeline">
-    <div class="tl-hdr">
-      <span>SUNDAY CHRONOLOGY · 00:00–23:59 UTC</span>
-      <span>CLAIMS &amp; PROJECTIONS ATTRIBUTED · FULL-DAY GLOBAL EDITION</span>
+    <div class="map-card">
+      <div class="map-hdr">
+        <span>WHERE IT HAPPENED</span>
+        <span>1–14</span>
+      </div>
+      ${buildCompactMapSvg()}
+      <div class="map-sub">Pins 1–14 = featured illustrated stories above</div>
     </div>
-    ${buildTimelineSvg()}
+  </div>
+
+  <div class="also-wrap">
+    <div class="also-hdr">
+      <span class="t">ALSO ON SUNDAY 29 NOVEMBER — 32 MORE DATED STORIES</span>
+      <span class="s">ALL EVENTS OR FIRST REPORTS DATED 29 NOV 2026 UTC · UNVERIFIED CLAIMS TAGGED</span>
+    </div>
+    <div class="also-cols">
+      ${ALSO_COLS.map((col) => `
+        <div class="also-col">
+          ${col.map((it) => `
+            <div class="also-item">
+              <span class="num">${it.id}</span><b>${it.lead}</b>${it.badge ? `<span class="mini-badge ${it.badge === '1ST RPT' ? 'rpt' : ''}">${it.badge}</span>` : ''} ${it.text} <span class="also-src">(${it.src})</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+  </div>
+
+  <div class="footer-key">
+    <div class="key-pills">
+      <span>DATE &amp; STATUS KEY:</span>
+      <span class="kp" style="background:#1D6B63">CONFIRMED</span>
+      <span class="kp" style="background:#162A3E">FINAL / OFFICIAL</span>
+      <span class="kp" style="background:#9B5A12">REPORTED / 1ST RPT</span>
+      <span class="kp" style="background:#B81D24">CLAIM (UNVERIFIED)</span>
+    </div>
+    <span>Every story occurred or was first reported on Sunday 29 November 2026 (UTC). Original vector graphics.</span>
   </div>
 </div>
 </body>
 </html>`;
 
-const htmlPath = join(__dirname, '.tmp-broadsheet.html');
+const htmlPath = join(__dirname, '.tmp-broadsheet-v4.html');
 const outPng = join(__dirname, 'entry.png');
 writeFileSync(htmlPath, html, 'utf8');
 
@@ -911,7 +807,7 @@ const browser = chromeCandidates.find((p) => {
 });
 if (!browser) throw new Error('No headless Chrome/Edge found');
 
-const userDataDir = join(__dirname, '.tmp-chrome-profile');
+const userDataDir = join(__dirname, '.tmp-chrome-profile-v4');
 mkdirSync(userDataDir, { recursive: true });
 execFileSync(browser, [
   '--headless=new',
@@ -926,4 +822,4 @@ execFileSync(browser, [
 
 rmSync(htmlPath, { force: true });
 rmSync(userDataDir, { recursive: true, force: true });
-console.log('Rendered', outPng);
+console.log('Rendered V4', outPng);
